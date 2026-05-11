@@ -1,0 +1,181 @@
+{
+  "version": 1,
+  "title": "小脚本工具箱",
+  "updatedAt": "2026-05-11",
+  "scripts": [
+    {
+      "id": "rename-files",
+      "name": "批量重命名文件",
+      "language": "python",
+      "tags": ["文件处理", "批量操作", "Python"],
+      "description": {
+        "summary": "按规则批量重命名指定目录下的文件。",
+        "whatItDoes": [
+          "扫描指定目录内的普通文件",
+          "支持统一前缀、后缀和序号格式",
+          "支持 dry-run 预览，降低误操作风险"
+        ],
+        "usage": [
+          "python main.py ./photos --prefix trip_ --dry-run",
+          "python main.py ./photos --prefix trip_ --start 100"
+        ],
+        "params": [
+          {
+            "name": "path",
+            "required": true,
+            "desc": "目标文件夹路径"
+          },
+          {
+            "name": "--prefix",
+            "required": false,
+            "desc": "给新文件名添加前缀"
+          },
+          {
+            "name": "--suffix",
+            "required": false,
+            "desc": "给新文件名添加后缀（不含扩展名）"
+          },
+          {
+            "name": "--start",
+            "required": false,
+            "desc": "序号起始值，默认 1"
+          },
+          {
+            "name": "--dry-run",
+            "required": false,
+            "desc": "只预览，不真正重命名"
+          }
+        ],
+        "notes": [
+          "首次运行建议加 --dry-run",
+          "不会递归处理子目录",
+          "重命名不会改变文件扩展名"
+        ]
+      },
+      "files": [
+        {
+          "label": "main.py",
+          "path": "scripts/rename-files/main.py",
+          "downloadName": "rename-files.py"
+        }
+      ],
+      "updatedAt": "2026-05-10"
+    },
+    {
+      "id": "clean-csv",
+      "name": "CSV 数据清洗",
+      "language": "javascript",
+      "tags": ["数据处理", "CSV", "Node.js"],
+      "description": {
+        "summary": "从 CSV 文件中清洗数据：去除多余空白、移除空行、可选择过滤列。",
+        "whatItDoes": [
+          "读取 CSV 文件并解析",
+          "去除每个字段前后空白",
+          "移除全空行",
+          "可选指定输出列"
+        ],
+        "usage": [
+          "node main.js data.csv",
+          "node main.js data.csv --columns name,email,phone",
+          "node main.js data.csv --output cleaned.csv"
+        ],
+        "params": [
+          {
+            "name": "input",
+            "required": true,
+            "desc": "输入 CSV 文件路径"
+          },
+          {
+            "name": "--columns",
+            "required": false,
+            "desc": "逗号分隔的保留列名列表"
+          },
+          {
+            "name": "--output",
+            "required": false,
+            "desc": "输出文件路径，默认输出到标准输出"
+          },
+          {
+            "name": "--delimiter",
+            "required": false,
+            "desc": "CSV 分隔符，默认逗号"
+          }
+        ],
+        "notes": [
+          "需要 Node.js 环境运行",
+          "仅处理 UTF-8 编码文件",
+          "首行必须为表头"
+        ]
+      },
+      "files": [
+        {
+          "label": "main.js",
+          "path": "scripts/clean-csv/main.js",
+          "downloadName": "clean-csv.js"
+        }
+      ],
+      "updatedAt": "2026-05-09"
+    },
+    {
+      "id": "image-resize",
+      "name": "批量调整图片尺寸",
+      "language": "python",
+      "tags": ["图片处理", "批量操作", "Python"],
+      "description": {
+        "summary": "批量将图片按指定宽度或比例缩放，支持保持宽高比。",
+        "whatItDoes": [
+          "遍历目录中的所有图片文件",
+          "按指定宽度等比缩放",
+          "支持按百分比缩放",
+          "可选择输出格式（保持原格式或统一转换）"
+        ],
+        "usage": [
+          "python main.py ./photos --width 800",
+          "python main.py ./photos --scale 50 --output ./resized",
+          "python main.py ./photos --width 1024 --format png"
+        ],
+        "params": [
+          {
+            "name": "path",
+            "required": true,
+            "desc": "图片所在目录路径"
+          },
+          {
+            "name": "--width",
+            "required": false,
+            "desc": "目标宽度（像素），高度等比缩放"
+          },
+          {
+            "name": "--scale",
+            "required": false,
+            "desc": "缩放百分比，如 50 表示缩小到 50%"
+          },
+          {
+            "name": "--output",
+            "required": false,
+            "desc": "输出目录，默认在源目录下创建 resized 子目录"
+          },
+          {
+            "name": "--format",
+            "required": false,
+            "desc": "输出格式（如 png, jpg, webp），默认保持原格式"
+          }
+        ],
+        "notes": [
+          "需要安装 Pillow：pip install Pillow",
+          "支持的图片格式：JPG, PNG, WebP, BMP, GIF",
+          "缩放时自动保持宽高比",
+          "使用 LANCZOS 重采样保证图片质量"
+        ]
+      },
+      "files": [
+        {
+          "label": "main.py",
+          "path": "scripts/image-resize/main.py",
+          "downloadName": "image-resize.py"
+        }
+      ],
+      "updatedAt": "2026-05-08"
+    }
+  ]
+}
