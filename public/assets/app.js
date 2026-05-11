@@ -9,7 +9,9 @@ const state = {
   sort: "updated-desc",
   theme: localStorage.getItem("theme") || "system",
   codeCache: new Map(),
-  debounceTimer: null
+  debounceTimer: null,
+  currentPage: 1,
+  pageSize: 12
 };
 
 function escapeHtml(value) {
@@ -139,6 +141,11 @@ function renderTagCloud() {
   });
 }
 
+function refreshAndRender() {
+  state.currentPage = 1;
+  renderScripts();
+}
+
 function toggleTag(tag) {
   if (state.selectedTags.has(tag)) {
     state.selectedTags.delete(tag);
@@ -147,7 +154,7 @@ function toggleTag(tag) {
   }
 
   renderTagCloud();
-  renderScripts();
+  refreshAndRender();
 }
 
 function bindToolbarControls() {
@@ -156,23 +163,23 @@ function bindToolbarControls() {
     clearTimeout(state.debounceTimer);
     state.debounceTimer = setTimeout(() => {
       state.query = searchInput.value;
-      renderScripts();
+      refreshAndRender();
     }, 300);
   });
 
   document.querySelector("#languageFilter").addEventListener("change", (event) => {
     state.language = event.target.value;
-    renderScripts();
+    refreshAndRender();
   });
 
   document.querySelector("#sortSelect").addEventListener("change", (event) => {
     state.sort = event.target.value;
-    renderScripts();
+    refreshAndRender();
   });
 
   document.querySelector("#dependencyFilter").addEventListener("change", (event) => {
     state.dependency = event.target.value;
-    renderScripts();
+    refreshAndRender();
   });
 }
 
@@ -192,10 +199,26 @@ function populateLanguageFilter() {
 function renderScripts() {
   const grid = document.querySelector("#scriptGrid");
   const empty = document.querySelector("#emptyState");
-  const scripts = getFilteredScripts();
+  const pagination = document.querySelector("#pagination");
+  const allScripts = getFilteredScripts();
+  const totalPages = Math.ceil(allScripts.length / state.pageSize) || 1;
+
+  if (state.currentPage > totalPages) {
+    state.currentPage = totalPages;
+  }
+
+  const start = (state.currentPage - 1) * state.pageSize;
+  const scripts = allScripts.slice(start, start + state.pageSize);
 
   grid.innerHTML = "";
-  empty.hidden = scripts.length > 0;
+  empty.hidden = allScripts.length > 0;
+
+  if (allScripts.length === 0) {
+    pagination.hidden = true;
+    return;
+  }
+
+  pagination.hidden = totalPages <= 1;
 
   const fragment = document.createDocumentFragment();
 
@@ -204,6 +227,39 @@ function renderScripts() {
   }
 
   grid.appendChild(fragment);
+  renderPagination(totalPages, allScripts.length);
+}
+
+function renderPagination(totalPages, totalScripts) {
+  const pagination = document.querySelector("#pagination");
+
+  let html = `<span class="pagination__info">${totalScripts} 个脚本 / ${totalPages} 页</span>`;
+
+  html += `<button class="page-button" type="button" data-page="prev" ${state.currentPage <= 1 ? "disabled" : ""} aria-label="上一页">‹</button>`;
+
+  for (let i = 1; i <= totalPages; i++) {
+    const active = i === state.currentPage ? "is-active" : "";
+    html += `<button class="page-button ${active}" type="button" data-page="${i}" aria-label="第 ${i} 页">${i}</button>`;
+  }
+
+  html += `<button class="page-button" type="button" data-page="next" ${state.currentPage >= totalPages ? "disabled" : ""} aria-label="下一页">›</button>`;
+
+  pagination.innerHTML = html;
+
+  pagination.querySelectorAll("[data-page]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const page = btn.dataset.page;
+      if (page === "prev") {
+        state.currentPage = Math.max(1, state.currentPage - 1);
+      } else if (page === "next") {
+        state.currentPage = Math.min(totalPages, state.currentPage + 1);
+      } else {
+        state.currentPage = parseInt(page, 10);
+      }
+      renderScripts();
+      document.querySelector("#scriptGrid").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
 }
 
 function toggleFavorite(id) {
@@ -222,7 +278,7 @@ function bindFavoritesControl() {
     state.favoritesOnly = !state.favoritesOnly;
     btn.setAttribute("aria-pressed", String(state.favoritesOnly));
     btn.classList.toggle("is-active", state.favoritesOnly);
-    renderScripts();
+    refreshAndRender();
   });
 }
 
@@ -460,7 +516,7 @@ async function init() {
     await loadIndex();
     populateLanguageFilter();
     renderTagCloud();
-    renderScripts();
+    refreshAndRender();
   } catch (error) {
     document.querySelector("#scriptGrid").innerHTML = `
       <article class="script-card script-card--error">
