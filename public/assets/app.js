@@ -5,7 +5,8 @@ const state = {
   language: "all",
   sort: "updated-desc",
   theme: localStorage.getItem("theme") || "system",
-  codeCache: new Map()
+  codeCache: new Map(),
+  debounceTimer: null
 };
 
 function escapeHtml(value) {
@@ -140,9 +141,13 @@ function toggleTag(tag) {
 }
 
 function bindToolbarControls() {
-  document.querySelector("#searchInput").addEventListener("input", (event) => {
-    state.query = event.target.value;
-    renderScripts();
+  const searchInput = document.querySelector("#searchInput");
+  searchInput.addEventListener("input", (event) => {
+    clearTimeout(state.debounceTimer);
+    state.debounceTimer = setTimeout(() => {
+      state.query = searchInput.value;
+      renderScripts();
+    }, 300);
   });
 
   document.querySelector("#languageFilter").addEventListener("change", (event) => {
