@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="system">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="小脚本工具箱 - 集中展示常用小脚本，支持搜索、标签筛选、复制代码和下载源码" />
+  <meta name="color-scheme" content="light dark" />
+  <title>小脚本工具箱 / Script Gallery</title>
+  <link rel="stylesheet" href="assets/app.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="hero">
+      <p class="eyebrow">Script Gallery</p>
+      <h1>小脚本工具箱</h1>
+      <p class="hero__desc">集中展示常用小脚本，支持搜索、标签筛选、复制代码和下载源码。</p>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="toolbar" aria-label="脚本筛选工具栏">
+      <label class="search-box">
+        <span>搜索脚本</span>
+        <input id="searchInput" type="search" placeholder="搜索名称、用途、参数或 tag..." autocomplete="off" />
+      </label>
+
+      <label>
+        <span>语言</span>
+        <select id="languageFilter">
+          <option value="all">全部语言</option>
+        </select>
+      </label>
+
+      <label>
+        <span>排序</span>
+        <select id="sortSelect">
+          <option value="updated-desc">最近更新</option>
+          <option value="name-asc">名称 A-Z</option>
+          <option value="language-asc">语言</option>
+        </select>
+      </label>
+
+      <label>
+        <span>主题</span>
+        <select id="themeSelect">
+          <option value="system">跟随系统</option>
+          <option value="light">浅色</option>
+          <option value="dark">深色</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="tag-cloud" id="tagCloud" aria-label="标签筛选"></section>
+
+    <section class="script-grid" id="scriptGrid" aria-live="polite"></section>
+
+    <section class="empty-state" id="emptyState" hidden>
+      <h2>没有找到匹配的脚本</h2>
+      <p>换一个关键词、语言或 tag 试试。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Script Gallery &mdash; 小脚本工具箱</p>
+  </footer>
+
+  <noscript>
+    <div class="noscript-banner">
+      <p>此页面需要启用 JavaScript 才能正常工作。请启用 JavaScript 后刷新页面。</p>
+    </div>
+  </noscript>
+
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>
