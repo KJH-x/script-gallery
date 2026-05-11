@@ -3,6 +3,7 @@ const state = {
   query: "",
   selectedTags: new Set(),
   language: "all",
+  dependency: "all",
   sort: "updated-desc",
   theme: localStorage.getItem("theme") || "system",
   codeCache: new Map(),
@@ -83,7 +84,10 @@ function getFilteredScripts() {
       [...state.selectedTags].every((tag) => (script.tags || []).includes(tag));
 
     return matchesQuery && matchesLanguage && matchesTags;
-  });
+
+  if (state.dependency === "stdlib") {
+    result = result.filter((script) => !script.requires || script.requires.length === 0);
+  }
 
   result.sort((a, b) => {
     if (state.sort === "name-asc") {
@@ -159,6 +163,11 @@ function bindToolbarControls() {
     state.sort = event.target.value;
     renderScripts();
   });
+
+  document.querySelector("#dependencyFilter").addEventListener("change", (event) => {
+    state.dependency = event.target.value;
+    renderScripts();
+  });
 }
 
 function populateLanguageFilter() {
@@ -191,6 +200,13 @@ function renderScripts() {
   grid.appendChild(fragment);
 }
 
+function renderDepsBadge(script) {
+  if (!script.requires || script.requires.length === 0) {
+    return `<span class="dep-badge dep-badge--stdlib">标准库</span>`;
+  }
+  return `<span class="dep-badge dep-badge--external" title="需要: ${escapeHtml(script.requires.join(", "))}">${script.requires.length} 个依赖</span>`;
+}
+
 function createScriptCard(script) {
   const article = document.createElement("article");
   article.className = "script-card";
@@ -211,6 +227,7 @@ function createScriptCard(script) {
     </div>
 
     <div class="script-card__meta">
+      ${renderDepsBadge(script)}
       <span>更新：${escapeHtml(script.updatedAt || "unknown")}</span>
     </div>
 

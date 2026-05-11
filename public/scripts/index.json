@@ -7,513 +7,1283 @@
       "id": "rename-files",
       "name": "批量重命名文件",
       "language": "python",
-      "tags": ["文件处理", "批量操作"],
+      "tags": [
+        "文件处理",
+        "批量操作"
+      ],
       "description": {
         "summary": "按规则批量重命名指定目录下的文件。",
-        "whatItDoes": ["扫描指定目录内的普通文件", "支持统一前缀、后缀和序号格式", "支持 dry-run 预览，降低误操作风险"],
-        "usage": ["python main.py ./photos --prefix trip_ --dry-run", "python main.py ./photos --prefix trip_ --start 100"],
-        "params": [
-          {"name": "path", "required": true, "desc": "目标文件夹路径"},
-          {"name": "--prefix", "required": false, "desc": "给新文件名添加前缀"},
-          {"name": "--suffix", "required": false, "desc": "给新文件名添加后缀（不含扩展名）"},
-          {"name": "--start", "required": false, "desc": "序号起始值，默认 1"},
-          {"name": "--dry-run", "required": false, "desc": "只预览，不真正重命名"}
+        "whatItDoes": [
+          "扫描指定目录内的普通文件",
+          "支持统一前缀、后缀和序号格式",
+          "支持 dry-run 预览，降低误操作风险"
         ],
-        "notes": ["首次运行建议加 --dry-run", "不会递归处理子目录", "重命名不会改变文件扩展名"]
+        "usage": [
+          "python main.py ./photos --prefix trip_ --dry-run",
+          "python main.py ./photos --prefix trip_ --start 100"
+        ],
+        "params": [
+          {
+            "name": "path",
+            "required": true,
+            "desc": "目标文件夹路径"
+          },
+          {
+            "name": "--prefix",
+            "required": false,
+            "desc": "给新文件名添加前缀"
+          },
+          {
+            "name": "--suffix",
+            "required": false,
+            "desc": "给新文件名添加后缀（不含扩展名）"
+          },
+          {
+            "name": "--start",
+            "required": false,
+            "desc": "序号起始值，默认 1"
+          },
+          {
+            "name": "--dry-run",
+            "required": false,
+            "desc": "只预览，不真正重命名"
+          }
+        ],
+        "notes": [
+          "首次运行建议加 --dry-run",
+          "不会递归处理子目录",
+          "重命名不会改变文件扩展名"
+        ]
       },
-      "files": [{"label": "main.py", "path": "scripts/rename-files/main.py", "downloadName": "rename-files.py"}],
-      "updatedAt": "2026-05-10"
+      "files": [
+        {
+          "label": "main.py",
+          "path": "scripts/rename-files/main.py",
+          "downloadName": "rename-files.py"
+        }
+      ],
+      "updatedAt": "2026-05-10",
+      "requires": []
     },
     {
       "id": "clean-csv",
       "name": "CSV 数据清洗",
       "language": "javascript",
-      "tags": ["数据处理", "CSV", "Node.js"],
+      "tags": [
+        "数据处理",
+        "CSV",
+        "Node.js"
+      ],
       "description": {
         "summary": "从 CSV 文件中清洗数据：去除多余空白、移除空行、可选择过滤列。",
-        "whatItDoes": ["读取 CSV 文件并解析", "去除每个字段前后空白", "移除全空行", "可选指定输出列"],
-        "usage": ["node main.js data.csv", "node main.js data.csv --columns name,email,phone", "node main.js data.csv --output cleaned.csv"],
-        "params": [
-          {"name": "input", "required": true, "desc": "输入 CSV 文件路径"},
-          {"name": "--columns", "required": false, "desc": "逗号分隔的保留列名列表"},
-          {"name": "--output", "required": false, "desc": "输出文件路径，默认输出到标准输出"},
-          {"name": "--delimiter", "required": false, "desc": "CSV 分隔符，默认逗号"}
+        "whatItDoes": [
+          "读取 CSV 文件并解析",
+          "去除每个字段前后空白",
+          "移除全空行",
+          "可选指定输出列"
         ],
-        "notes": ["需要 Node.js 环境运行", "仅处理 UTF-8 编码文件", "首行必须为表头"]
+        "usage": [
+          "node main.js data.csv",
+          "node main.js data.csv --columns name,email,phone",
+          "node main.js data.csv --output cleaned.csv"
+        ],
+        "params": [
+          {
+            "name": "input",
+            "required": true,
+            "desc": "输入 CSV 文件路径"
+          },
+          {
+            "name": "--columns",
+            "required": false,
+            "desc": "逗号分隔的保留列名列表"
+          },
+          {
+            "name": "--output",
+            "required": false,
+            "desc": "输出文件路径，默认输出到标准输出"
+          },
+          {
+            "name": "--delimiter",
+            "required": false,
+            "desc": "CSV 分隔符，默认逗号"
+          }
+        ],
+        "notes": [
+          "需要 Node.js 环境运行",
+          "仅处理 UTF-8 编码文件",
+          "首行必须为表头"
+        ]
       },
-      "files": [{"label": "main.js", "path": "scripts/clean-csv/main.js", "downloadName": "clean-csv.js"}],
-      "updatedAt": "2026-05-09"
+      "files": [
+        {
+          "label": "main.js",
+          "path": "scripts/clean-csv/main.js",
+          "downloadName": "clean-csv.js"
+        }
+      ],
+      "updatedAt": "2026-05-09",
+      "requires": []
     },
     {
       "id": "image-resize",
       "name": "批量调整图片尺寸",
       "language": "python",
-      "tags": ["图片处理", "批量操作"],
+      "tags": [
+        "图片处理",
+        "批量操作"
+      ],
       "description": {
         "summary": "批量将图片按指定宽度或比例缩放，支持保持宽高比。",
-        "whatItDoes": ["遍历目录中的所有图片文件", "按指定宽度等比缩放", "支持按百分比缩放", "可选择输出格式"],
-        "usage": ["python main.py ./photos --width 800", "python main.py ./photos --scale 50 --output ./resized", "python main.py ./photos --width 1024 --format png"],
-        "params": [
-          {"name": "path", "required": true, "desc": "图片所在目录路径"},
-          {"name": "--width", "required": false, "desc": "目标宽度（像素），高度等比缩放"},
-          {"name": "--scale", "required": false, "desc": "缩放百分比，如 50 表示缩小到 50%"},
-          {"name": "--output", "required": false, "desc": "输出目录，默认在源目录下创建 resized 子目录"},
-          {"name": "--format", "required": false, "desc": "输出格式（如 png, jpg, webp），默认保持原格式"}
+        "whatItDoes": [
+          "遍历目录中的所有图片文件",
+          "按指定宽度等比缩放",
+          "支持按百分比缩放",
+          "可选择输出格式"
         ],
-        "notes": ["需要安装 Pillow：pip install Pillow", "支持的图片格式：JPG, PNG, WebP, BMP, GIF", "缩放时自动保持宽高比", "使用 LANCZOS 重采样保证图片质量"]
+        "usage": [
+          "python main.py ./photos --width 800",
+          "python main.py ./photos --scale 50 --output ./resized",
+          "python main.py ./photos --width 1024 --format png"
+        ],
+        "params": [
+          {
+            "name": "path",
+            "required": true,
+            "desc": "图片所在目录路径"
+          },
+          {
+            "name": "--width",
+            "required": false,
+            "desc": "目标宽度（像素），高度等比缩放"
+          },
+          {
+            "name": "--scale",
+            "required": false,
+            "desc": "缩放百分比，如 50 表示缩小到 50%"
+          },
+          {
+            "name": "--output",
+            "required": false,
+            "desc": "输出目录，默认在源目录下创建 resized 子目录"
+          },
+          {
+            "name": "--format",
+            "required": false,
+            "desc": "输出格式（如 png, jpg, webp），默认保持原格式"
+          }
+        ],
+        "notes": [
+          "需要安装 Pillow：pip install Pillow",
+          "支持的图片格式：JPG, PNG, WebP, BMP, GIF",
+          "缩放时自动保持宽高比",
+          "使用 LANCZOS 重采样保证图片质量"
+        ]
       },
-      "files": [{"label": "main.py", "path": "scripts/image-resize/main.py", "downloadName": "image-resize.py"}],
-      "updatedAt": "2026-05-08"
+      "files": [
+        {
+          "label": "main.py",
+          "path": "scripts/image-resize/main.py",
+          "downloadName": "image-resize.py"
+        }
+      ],
+      "updatedAt": "2026-05-08",
+      "requires": [
+        "Pillow"
+      ]
     },
     {
       "id": "arknights_gacha_sim",
       "name": "明日方舟抽卡模拟",
       "language": "python",
-      "tags": ["模拟", "游戏", "概率"],
+      "tags": [
+        "模拟",
+        "游戏",
+        "概率"
+      ],
       "description": {
         "summary": "Monte Carlo 方法模拟明日方舟风格抽卡，输出结果到 CSV。",
-        "whatItDoes": ["模拟抽卡概率分布", "多次独立试验", "输出统计结果到 CSV"],
-        "usage": ["python main.py"],
+        "whatItDoes": [
+          "模拟抽卡概率分布",
+          "多次独立试验",
+          "输出统计结果到 CSV"
+        ],
+        "usage": [
+          "python main.py"
+        ],
         "params": [],
-        "notes": ["依赖 tqdm（进度条）", "用于验证抽卡概率"]
+        "notes": [
+          "依赖 tqdm（进度条）",
+          "用于验证抽卡概率"
+        ]
       },
-      "files": [{"label": "main.py", "path": "scripts/arknights_gacha_sim/main.py", "downloadName": "arknights_gacha_sim.py"}],
-      "updatedAt": "2026-05-11"
+      "files": [
+        {
+          "label": "main.py",
+          "path": "scripts/arknights_gacha_sim/main.py",
+          "downloadName": "arknights_gacha_sim.py"
+        }
+      ],
+      "updatedAt": "2026-05-11",
+      "requires": [
+        "tqdm"
+      ]
     },
     {
       "id": "bpm_calculator",
       "name": "BPM 计算器",
       "language": "python",
-      "tags": ["音频", "工具"],
+      "tags": [
+        "音频",
+        "工具"
+      ],
       "description": {
         "summary": "通过键盘敲击实时计算 BPM（每分钟节拍数）。",
-        "whatItDoes": ["实时监听键盘敲击", "计算每次敲击间隔", "输出平均 BPM 值"],
-        "usage": ["python main.py"],
+        "whatItDoes": [
+          "实时监听键盘敲击",
+          "计算每次敲击间隔",
+          "输出平均 BPM 值"
+        ],
+        "usage": [
+          "python main.py"
+        ],
         "params": [],
-        "notes": ["纯标准库，无外部依赖", "按节奏敲击键盘任意键"]
+        "notes": [
+          "纯标准库，无外部依赖",
+          "按节奏敲击键盘任意键"
+        ]
       },
-      "files": [{"label": "main.py", "path": "scripts/bpm_calculator/main.py", "downloadName": "bpm_calculator.py"}],
-      "updatedAt": "2026-05-11"
+      "files": [
+        {
+          "label": "main.py",
+          "path": "scripts/bpm_calculator/main.py",
+          "downloadName": "bpm_calculator.py"
+        }
+      ],
+      "updatedAt": "2026-05-11",
+      "requires": []
     },
     {
       "id": "cny_upper_converter",
       "name": "人民币大写转换",
       "language": "python",
-      "tags": ["财务", "转换", "剪贴板"],
+      "tags": [
+        "财务",
+        "转换",
+        "剪贴板"
+      ],
       "description": {
         "summary": "将阿拉伯数字转换为中文大写金额（财务记法）并复制到剪贴板。",
-        "whatItDoes": ["阿拉伯数字转中文大写", "自动复制到剪贴板", "支持小数（角、分）"],
-        "usage": ["python main.py"],
+        "whatItDoes": [
+          "阿拉伯数字转中文大写",
+          "自动复制到剪贴板",
+          "支持小数（角、分）"
+        ],
+        "usage": [
+          "python main.py"
+        ],
         "params": [],
-        "notes": ["依赖 pyperclip", "输入 12345.67 → 壹万贰仟叁佰肆拾伍元陆角柒分"]
+        "notes": [
+          "依赖 pyperclip",
+          "输入 12345.67 → 壹万贰仟叁佰肆拾伍元陆角柒分"
+        ]
       },
-      "files": [{"label": "main.py", "path": "scripts/cny_upper_converter/main.py", "downloadName": "cny_upper_converter.py"}],
-      "updatedAt": "2026-05-11"
+      "files": [
+        {
+          "label": "main.py",
+          "path": "scripts/cny_upper_converter/main.py",
+          "downloadName": "cny_upper_converter.py"
+        }
+      ],
+      "updatedAt": "2026-05-11",
+      "requires": [
+        "pyperclip"
+      ]
     },
     {
       "id": "crc32_clipboard",
       "name": "CRC32 剪贴板",
       "language": "python",
-      "tags": ["哈希", "剪贴板", "工具"],
+      "tags": [
+        "哈希",
+        "剪贴板",
+        "工具"
+      ],
       "description": {
         "summary": "计算剪贴板中文本的 CRC32 校验值，将十六进制结果复制回剪贴板。",
-        "whatItDoes": ["读取剪贴板文本", "计算 CRC32 校验值", "将十六进制结果写回剪贴板"],
-        "usage": ["python main.py"],
+        "whatItDoes": [
+          "读取剪贴板文本",
+          "计算 CRC32 校验值",
+          "将十六进制结果写回剪贴板"
+        ],
+        "usage": [
+          "python main.py"
+        ],
         "params": [],
-        "notes": ["依赖 pyperclip"]
+        "notes": [
+          "依赖 pyperclip"
+        ]
       },
-      "files": [{"label": "main.py", "path": "scripts/crc32_clipboard/main.py", "downloadName": "crc32_clipboard.py"}],
-      "updatedAt": "2026-05-11"
+      "files": [
+        {
+          "label": "main.py",
+          "path": "scripts/crc32_clipboard/main.py",
+          "downloadName": "crc32_clipboard.py"
+        }
+      ],
+      "updatedAt": "2026-05-11",
+      "requires": [
+        "pyperclip"
+      ]
     },
     {
       "id": "csv_add_comma",
       "name": "CSV 添加逗号",
       "language": "python",
-      "tags": ["文本处理", "CSV"],
+      "tags": [
+        "文本处理",
+        "CSV"
+      ],
       "description": {
         "summary": "使用正则将文本文件每行末尾追加逗号，保存为 .csv 文件。",
-        "whatItDoes": ["读取文本文件", "每行末尾追加逗号", "保存为 CSV 格式"],
-        "usage": ["python main.py"],
+        "whatItDoes": [
+          "读取文本文件",
+          "每行末尾追加逗号",
+          "保存为 CSV 格式"
+        ],
+        "usage": [
+          "python main.py"
+        ],
         "params": [],
-        "notes": ["纯标准库", "快速将行式文本转换为 CSV 格式"]
+        "notes": [
+          "纯标准库",
+          "快速将行式文本转换为 CSV 格式"
+        ]
       },
-      "files": [{"label": "main.py", "path": "scripts/csv_add_comma/main.py", "downloadName": "csv_add_comma.py"}],
-      "updatedAt": "2026-05-11"
+      "files": [
+        {
+          "label": "main.py",
+          "path": "scripts/csv_add_comma/main.py",
+          "downloadName": "csv_add_comma.py"
+        }
+      ],
+      "updatedAt": "2026-05-11",
+      "requires": []
     },
     {
       "id": "csv_filter_by_tag",
       "name": "CSV 按标签过滤",
       "language": "python",
-      "tags": ["CSV", "解析", "数据整理"],
+      "tags": [
+        "CSV",
+        "解析",
+        "数据整理"
+      ],
       "description": {
         "summary": "解析包含 key=value 标签行的 CSV 文件，规范化输出为标准宽表。",
-        "whatItDoes": ["解析 key=value 格式标签行", "自动发现所有列名", "输出规范化宽表 CSV"],
-        "usage": ["python main.py"],
+        "whatItDoes": [
+          "解析 key=value 格式标签行",
+          "自动发现所有列名",
+          "输出规范化宽表 CSV"
+        ],
+        "usage": [
+          "python main.py"
+        ],
         "params": [],
-        "notes": ["纯标准库", "将非标准格式清洗为标准 CSV"]
+        "notes": [
+          "纯标准库",
+          "将非标准格式清洗为标准 CSV"
+        ]
       },
-      "files": [{"label": "main.py", "path": "scripts/csv_filter_by_tag/main.py", "downloadName": "csv_filter_by_tag.py"}],
-      "updatedAt": "2026-05-11"
+      "files": [
+        {
+          "label": "main.py",
+          "path": "scripts/csv_filter_by_tag/main.py",
+          "downloadName": "csv_filter_by_tag.py"
+        }
+      ],
+      "updatedAt": "2026-05-11",
+      "requires": []
     },
     {
       "id": "csv_freq_analysis",
       "name": "CSV 频率分析",
       "language": "python",
-      "tags": ["数据可视化", "统计", "数据分析"],
+      "tags": [
+        "数据可视化",
+        "统计",
+        "数据分析"
+      ],
       "description": {
         "summary": "读取 CSV 数据，计算统计并绘制柱状图。",
-        "whatItDoes": ["读取 CSV 数据", "频率统计", "matplotlib 绘制柱状图"],
-        "usage": ["python main.py"],
+        "whatItDoes": [
+          "读取 CSV 数据",
+          "频率统计",
+          "matplotlib 绘制柱状图"
+        ],
+        "usage": [
+          "python main.py"
+        ],
         "params": [],
-        "notes": ["依赖 matplotlib、numpy"]
+        "notes": [
+          "依赖 matplotlib、numpy"
+        ]
       },
-      "files": [{"label": "main.py", "path": "scripts/csv_freq_analysis/main.py", "downloadName": "csv_freq_analysis.py"}],
-      "updatedAt": "2026-05-11"
+      "files": [
+        {
+          "label": "main.py",
+          "path": "scripts/csv_freq_analysis/main.py",
+          "downloadName": "csv_freq_analysis.py"
+        }
+      ],
+      "updatedAt": "2026-05-11",
+      "requires": [
+        "matplotlib",
+        "numpy"
+      ]
     },
     {
       "id": "file_group_by_ext",
       "name": "按扩展名分组文件",
       "language": "python",
-      "tags": ["文件管理", "整理"],
+      "tags": [
+        "文件管理",
+        "整理"
+      ],
       "description": {
         "summary": "将相同基本名的文件归组（3+个），移入子目录。",
-        "whatItDoes": ["扫描目录中的文件", "按基本名（忽略扩展名）分组", "组内 ≥3 个文件则移入子目录"],
-        "usage": ["python main.py"],
+        "whatItDoes": [
+          "扫描目录中的文件",
+          "按基本名（忽略扩展名）分组",
+          "组内 ≥3 个文件则移入子目录"
+        ],
+        "usage": [
+          "python main.py"
+        ],
         "params": [],
-        "notes": ["纯标准库", "适合整理同一内容的多格式文件（.mp4+.srt+.ass）"]
+        "notes": [
+          "纯标准库",
+          "适合整理同一内容的多格式文件（.mp4+.srt+.ass）"
+        ]
       },
-      "files": [{"label": "main.py", "path": "scripts/file_group_by_ext/main.py", "downloadName": "file_group_by_ext.py"}],
-      "updatedAt": "2026-05-11"
+      "files": [
+        {
+          "label": "main.py",
+          "path": "scripts/file_group_by_ext/main.py",
+          "downloadName": "file_group_by_ext.py"
+        }
+      ],
+      "updatedAt": "2026-05-11",
+      "requires": []
     },
     {
       "id": "get_bing_wallpaper",
       "name": "必应每日壁纸下载",
       "language": "python",
-      "tags": ["壁纸", "下载", "图片处理"],
+      "tags": [
+        "壁纸",
+        "下载",
+        "图片处理"
+      ],
       "description": {
         "summary": "下载必应每日壁纸，支持亮度调整和水印添加。",
-        "whatItDoes": ["下载必应每日壁纸", "降低亮度", "添加文字水印", "支持 cookie 和代理"],
-        "usage": ["python main.py"],
+        "whatItDoes": [
+          "下载必应每日壁纸",
+          "降低亮度",
+          "添加文字水印",
+          "支持 cookie 和代理"
+        ],
+        "usage": [
+          "python main.py"
+        ],
         "params": [],
-        "notes": ["依赖 requests、Pillow、numpy", "需修改代码中的保存路径配置"]
+        "notes": [
+          "依赖 requests、Pillow、numpy",
+          "需修改代码中的保存路径配置"
+        ]
       },
-      "files": [{"label": "main.py", "path": "scripts/get_bing_wallpaper/main.py", "downloadName": "get_bing_wallpaper.py"}],
-      "updatedAt": "2026-05-11"
+      "files": [
+        {
+          "label": "main.py",
+          "path": "scripts/get_bing_wallpaper/main.py",
+          "downloadName": "get_bing_wallpaper.py"
+        }
+      ],
+      "updatedAt": "2026-05-11",
+      "requires": [
+        "requests",
+        "Pillow",
+        "numpy"
+      ]
     },
     {
       "id": "grayscale_edit",
       "name": "灰度编辑（纯黑化）",
       "language": "python",
-      "tags": ["图片处理"],
+      "tags": [
+        "图片处理"
+      ],
       "description": {
         "summary": "逐像素将图片转换为纯黑色。",
-        "whatItDoes": ["读取图片文件", "逐像素处理", "输出纯黑化结果"],
-        "usage": ["python main.py"],
+        "whatItDoes": [
+          "读取图片文件",
+          "逐像素处理",
+          "输出纯黑化结果"
+        ],
+        "usage": [
+          "python main.py"
+        ],
         "params": [],
-        "notes": ["依赖 Pillow", "需修改代码中的输入输出路径"]
+        "notes": [
+          "依赖 Pillow",
+          "需修改代码中的输入输出路径"
+        ]
       },
-      "files": [{"label": "main.py", "path": "scripts/grayscale_edit/main.py", "downloadName": "grayscale_edit.py"}],
-      "updatedAt": "2026-05-11"
+      "files": [
+        {
+          "label": "main.py",
+          "path": "scripts/grayscale_edit/main.py",
+          "downloadName": "grayscale_edit.py"
+        }
+      ],
+      "updatedAt": "2026-05-11",
+      "requires": [
+        "Pillow"
+      ]
     },
     {
       "id": "half_resolution_image",
       "name": "半分辨率图片",
       "language": "python",
-      "tags": ["图片处理", "缩放"],
+      "tags": [
+        "图片处理",
+        "缩放"
+      ],
       "description": {
         "summary": "将图片宽高各缩小一半，保存为 JPG。",
-        "whatItDoes": ["读取图片", "宽高各除以 2", "输出为 JPG 格式"],
-        "usage": ["python main.py"],
+        "whatItDoes": [
+          "读取图片",
+          "宽高各除以 2",
+          "输出为 JPG 格式"
+        ],
+        "usage": [
+          "python main.py"
+        ],
         "params": [],
-        "notes": ["依赖 Pillow", "快速降低分辨率以减小文件大小"]
+        "notes": [
+          "依赖 Pillow",
+          "快速降低分辨率以减小文件大小"
+        ]
       },
-      "files": [{"label": "main.py", "path": "scripts/half_resolution_image/main.py", "downloadName": "half_resolution_image.py"}],
-      "updatedAt": "2026-05-11"
+      "files": [
+        {
+          "label": "main.py",
+          "path": "scripts/half_resolution_image/main.py",
+          "downloadName": "half_resolution_image.py"
+        }
+      ],
+      "updatedAt": "2026-05-11",
+      "requires": [
+        "Pillow"
+      ]
     },
     {
       "id": "hash_calculator",
       "name": "文件哈希计算器",
       "language": "python",
-      "tags": ["哈希", "安全", "文件工具"],
+      "tags": [
+        "哈希",
+        "安全",
+        "文件工具"
+      ],
       "description": {
         "summary": "对文件计算 CRC32、MD5、SHA1、SHA256、SHA512 并显示进度。",
-        "whatItDoes": ["支持拖拽文件路径输入", "计算多种哈希值", "显示读取进度"],
-        "usage": ["python main.py"],
+        "whatItDoes": [
+          "支持拖拽文件路径输入",
+          "计算多种哈希值",
+          "显示读取进度"
+        ],
+        "usage": [
+          "python main.py"
+        ],
         "params": [],
-        "notes": ["纯标准库", "拖拽文件到终端窗口即可计算"]
+        "notes": [
+          "纯标准库",
+          "拖拽文件到终端窗口即可计算"
+        ]
       },
-      "files": [{"label": "main.py", "path": "scripts/hash_calculator/main.py", "downloadName": "hash_calculator.py"}],
-      "updatedAt": "2026-05-11"
+      "files": [
+        {
+          "label": "main.py",
+          "path": "scripts/hash_calculator/main.py",
+          "downloadName": "hash_calculator.py"
+        }
+      ],
+      "updatedAt": "2026-05-11",
+      "requires": []
     },
     {
       "id": "image_format_convert",
       "name": "图片格式批量转换",
       "language": "python",
-      "tags": ["图片处理", "转换", "剪贴板"],
+      "tags": [
+        "图片处理",
+        "转换",
+        "剪贴板"
+      ],
       "description": {
         "summary": "从剪贴板读取文件列表，批量转换图片格式。",
-        "whatItDoes": ["从剪贴板读取文件路径列表", "支持 PNG/JPG/AVIF/Base64 互转", "批量处理多文件"],
-        "usage": ["python main.py"],
+        "whatItDoes": [
+          "从剪贴板读取文件路径列表",
+          "支持 PNG/JPG/AVIF/Base64 互转",
+          "批量处理多文件"
+        ],
+        "usage": [
+          "python main.py"
+        ],
         "params": [],
-        "notes": ["依赖 Pillow、pyperclip", "pillow_avif 可选（AVIF 支持）"]
+        "notes": [
+          "依赖 Pillow、pyperclip",
+          "pillow_avif 可选（AVIF 支持）"
+        ]
       },
-      "files": [{"label": "main.py", "path": "scripts/image_format_convert/main.py", "downloadName": "image_format_convert.py"}],
-      "updatedAt": "2026-05-11"
+      "files": [
+        {
+          "label": "main.py",
+          "path": "scripts/image_format_convert/main.py",
+          "downloadName": "image_format_convert.py"
+        }
+      ],
+      "updatedAt": "2026-05-11",
+      "requires": [
+        "Pillow",
+        "pyperclip"
+      ]
     },
     {
       "id": "image_resize_watermark",
       "name": "图片水印（批量）",
       "language": "python",
-      "tags": ["图片处理", "水印", "GPU"],
+      "tags": [
+        "图片处理",
+        "水印",
+        "GPU"
+      ],
       "description": {
         "summary": "降低图片亮度并从文件名提取文字添加水印，支持 GPU 并行。",
-        "whatItDoes": ["降低图片 HSV 亮度", "从文件名提取水印文字", "GPU（cupy）并行加速"],
-        "usage": ["python main.py"],
+        "whatItDoes": [
+          "降低图片 HSV 亮度",
+          "从文件名提取水印文字",
+          "GPU（cupy）并行加速"
+        ],
+        "usage": [
+          "python main.py"
+        ],
         "params": [],
-        "notes": ["依赖 Pillow、cupy", "批量给图片添加低亮度效果和文字水印"]
+        "notes": [
+          "依赖 Pillow、cupy",
+          "批量给图片添加低亮度效果和文字水印"
+        ]
       },
-      "files": [{"label": "main.py", "path": "scripts/image_resize_watermark/main.py", "downloadName": "image_resize_watermark.py"}],
-      "updatedAt": "2026-05-11"
+      "files": [
+        {
+          "label": "main.py",
+          "path": "scripts/image_resize_watermark/main.py",
+          "downloadName": "image_resize_watermark.py"
+        }
+      ],
+      "updatedAt": "2026-05-11",
+      "requires": [
+        "Pillow",
+        "cupy"
+      ]
     },
     {
       "id": "image_watermark",
       "name": "图片水印工具函数",
       "language": "python",
-      "tags": ["图片处理", "水印", "工具库"],
+      "tags": [
+        "图片处理",
+        "水印",
+        "工具库"
+      ],
       "description": {
         "summary": "工具函数：降低图片 HSV 亮度并可添加文字水印。",
-        "whatItDoes": ["调整 HSV 亮度", "可选文字水印叠加"],
-        "usage": ["作为模块导入使用"],
+        "whatItDoes": [
+          "调整 HSV 亮度",
+          "可选文字水印叠加"
+        ],
+        "usage": [
+          "作为模块导入使用"
+        ],
         "params": [],
-        "notes": ["依赖 Pillow、numpy", "提供基础函数供其他脚本调用"]
+        "notes": [
+          "依赖 Pillow、numpy",
+          "提供基础函数供其他脚本调用"
+        ]
       },
-      "files": [{"label": "main.py", "path": "scripts/image_watermark/main.py", "downloadName": "image_watermark.py"}],
-      "updatedAt": "2026-05-11"
+      "files": [
+        {
+          "label": "main.py",
+          "path": "scripts/image_watermark/main.py",
+          "downloadName": "image_watermark.py"
+        }
+      ],
+      "updatedAt": "2026-05-11",
+      "requires": [
+        "Pillow",
+        "numpy"
+      ]
     },
     {
       "id": "list_dedup_clipboard",
       "name": "剪贴板去重",
       "language": "python",
-      "tags": ["文本处理", "剪贴板", "工具"],
+      "tags": [
+        "文本处理",
+        "剪贴板",
+        "工具"
+      ],
       "description": {
         "summary": "去除剪贴板中的重复行，显示差异统计。",
-        "whatItDoes": ["读取剪贴板文本", "去除重复行", "显示去重前后行数差异", "结果写回剪贴板"],
-        "usage": ["python main.py"],
+        "whatItDoes": [
+          "读取剪贴板文本",
+          "去除重复行",
+          "显示去重前后行数差异",
+          "结果写回剪贴板"
+        ],
+        "usage": [
+          "python main.py"
+        ],
         "params": [],
-        "notes": ["依赖 pyperclip"]
+        "notes": [
+          "依赖 pyperclip"
+        ]
       },
-      "files": [{"label": "main.py", "path": "scripts/list_dedup_clipboard/main.py", "downloadName": "list_dedup_clipboard.py"}],
-      "updatedAt": "2026-05-11"
+      "files": [
+        {
+          "label": "main.py",
+          "path": "scripts/list_dedup_clipboard/main.py",
+          "downloadName": "list_dedup_clipboard.py"
+        }
+      ],
+      "updatedAt": "2026-05-11",
+      "requires": [
+        "pyperclip"
+      ]
     },
     {
       "id": "merge_alpha_png",
       "name": "Alpha 通道合并",
       "language": "python",
-      "tags": ["图片处理", "Alpha通道"],
+      "tags": [
+        "图片处理",
+        "Alpha通道"
+      ],
       "description": {
         "summary": "将灰度 Alpha 蒙版合并到彩色 PNG 图片中并输出。",
-        "whatItDoes": ["读取彩色图片和灰度蒙版", "将灰度图作为 Alpha 通道", "输出去背 PNG"],
-        "usage": ["python main.py"],
+        "whatItDoes": [
+          "读取彩色图片和灰度蒙版",
+          "将灰度图作为 Alpha 通道",
+          "输出去背 PNG"
+        ],
+        "usage": [
+          "python main.py"
+        ],
         "params": [],
-        "notes": ["依赖 Pillow"]
+        "notes": [
+          "依赖 Pillow"
+        ]
       },
-      "files": [{"label": "main.py", "path": "scripts/merge_alpha_png/main.py", "downloadName": "merge_alpha_png.py"}],
-      "updatedAt": "2026-05-11"
+      "files": [
+        {
+          "label": "main.py",
+          "path": "scripts/merge_alpha_png/main.py",
+          "downloadName": "merge_alpha_png.py"
+        }
+      ],
+      "updatedAt": "2026-05-11",
+      "requires": [
+        "Pillow"
+      ]
     },
     {
       "id": "monty_hall",
       "name": "蒙提霍尔问题模拟",
       "language": "python",
-      "tags": ["模拟", "数学", "概率"],
+      "tags": [
+        "模拟",
+        "数学",
+        "概率"
+      ],
       "description": {
         "summary": "模拟广义蒙提霍尔问题（3-49 扇门），验证概率结论。",
-        "whatItDoes": ["模拟 N 扇门概率场景", "对比换/不换门的胜率", "Monte Carlo 验证"],
-        "usage": ["python main.py"],
+        "whatItDoes": [
+          "模拟 N 扇门概率场景",
+          "对比换/不换门的胜率",
+          "Monte Carlo 验证"
+        ],
+        "usage": [
+          "python main.py"
+        ],
         "params": [],
-        "notes": ["依赖 tqdm（进度条）", "经典条件概率实验"]
+        "notes": [
+          "依赖 tqdm（进度条）",
+          "经典条件概率实验"
+        ]
       },
-      "files": [{"label": "main.py", "path": "scripts/monty_hall/main.py", "downloadName": "monty_hall.py"}],
-      "updatedAt": "2026-05-11"
+      "files": [
+        {
+          "label": "main.py",
+          "path": "scripts/monty_hall/main.py",
+          "downloadName": "monty_hall.py"
+        }
+      ],
+      "updatedAt": "2026-05-11",
+      "requires": [
+        "tqdm"
+      ]
     },
     {
       "id": "password_generator",
       "name": "随机密码生成器",
       "language": "python",
-      "tags": ["安全", "工具", "生成器"],
+      "tags": [
+        "安全",
+        "工具",
+        "生成器"
+      ],
       "description": {
         "summary": "生成带约束的随机密码。",
-        "whatItDoes": ["随机组合大小写字母、数字、符号", "防止连续相同字符", "防止同类字符连续出现"],
-        "usage": ["python main.py"],
+        "whatItDoes": [
+          "随机组合大小写字母、数字、符号",
+          "防止连续相同字符",
+          "防止同类字符连续出现"
+        ],
+        "usage": [
+          "python main.py"
+        ],
         "params": [],
-        "notes": ["纯标准库"]
+        "notes": [
+          "纯标准库"
+        ]
       },
-      "files": [{"label": "main.py", "path": "scripts/password_generator/main.py", "downloadName": "password_generator.py"}],
-      "updatedAt": "2026-05-11"
+      "files": [
+        {
+          "label": "main.py",
+          "path": "scripts/password_generator/main.py",
+          "downloadName": "password_generator.py"
+        }
+      ],
+      "updatedAt": "2026-05-11",
+      "requires": []
     },
     {
       "id": "print_dir_tree",
       "name": "目录树打印",
       "language": "python",
-      "tags": ["文件管理", "清单", "树"],
+      "tags": [
+        "文件管理",
+        "清单",
+        "树"
+      ],
       "description": {
         "summary": "递归打印目录文件树到带日期戳的文本文件。",
-        "whatItDoes": ["递归遍历目录", "使用中文制表符绘制树形结构", "输出到带日期的文本文件"],
-        "usage": ["python main.py"],
+        "whatItDoes": [
+          "递归遍历目录",
+          "使用中文制表符绘制树形结构",
+          "输出到带日期的文本文件"
+        ],
+        "usage": [
+          "python main.py"
+        ],
         "params": [],
-        "notes": ["纯标准库"]
+        "notes": [
+          "纯标准库"
+        ]
       },
-      "files": [{"label": "main.py", "path": "scripts/print_dir_tree/main.py", "downloadName": "print_dir_tree.py"}],
-      "updatedAt": "2026-05-11"
+      "files": [
+        {
+          "label": "main.py",
+          "path": "scripts/print_dir_tree/main.py",
+          "downloadName": "print_dir_tree.py"
+        }
+      ],
+      "updatedAt": "2026-05-11",
+      "requires": []
     },
     {
       "id": "qr_generator",
       "name": "QR 码生成器",
       "language": "python",
-      "tags": ["QR码", "生成器", "剪贴板"],
+      "tags": [
+        "QR码",
+        "生成器",
+        "剪贴板"
+      ],
       "description": {
         "summary": "从剪贴板或命令行生成 QR 码并保存为 PNG。",
-        "whatItDoes": ["读取剪贴板或命令行参数", "生成 QR 码图片", "保存为 PNG 文件"],
-        "usage": ["python main.py \"内容文本\""],
-        "params": [{"name": "text", "required": false, "desc": "要编码的文本（可选，默认读取剪贴板）"}],
-        "notes": ["依赖 qrcode、pyperclip"]
+        "whatItDoes": [
+          "读取剪贴板或命令行参数",
+          "生成 QR 码图片",
+          "保存为 PNG 文件"
+        ],
+        "usage": [
+          "python main.py \"内容文本\""
+        ],
+        "params": [
+          {
+            "name": "text",
+            "required": false,
+            "desc": "要编码的文本（可选，默认读取剪贴板）"
+          }
+        ],
+        "notes": [
+          "依赖 qrcode、pyperclip"
+        ]
       },
-      "files": [{"label": "main.py", "path": "scripts/qr_generator/main.py", "downloadName": "qr_generator.py"}],
-      "updatedAt": "2026-05-11"
+      "files": [
+        {
+          "label": "main.py",
+          "path": "scripts/qr_generator/main.py",
+          "downloadName": "qr_generator.py"
+        }
+      ],
+      "updatedAt": "2026-05-11",
+      "requires": [
+        "qrcode",
+        "pyperclip"
+      ]
     },
     {
       "id": "qr_scanner",
       "name": "QR 码扫描器",
       "language": "python",
-      "tags": ["QR码", "扫描", "GUI", "剪贴板"],
+      "tags": [
+        "QR码",
+        "扫描",
+        "GUI",
+        "剪贴板"
+      ],
       "description": {
         "summary": "GUI 热键截屏扫描 QR 码，内容复制到剪贴板。",
-        "whatItDoes": ["热键触发屏幕截图", "pyzbar 识别 QR 码", "结果自动复制到剪贴板"],
-        "usage": ["python main.py"],
+        "whatItDoes": [
+          "热键触发屏幕截图",
+          "pyzbar 识别 QR 码",
+          "结果自动复制到剪贴板"
+        ],
+        "usage": [
+          "python main.py"
+        ],
         "params": [],
-        "notes": ["依赖 Pillow、pyzbar、pyperclip、keyboard、pywin32、tkinter", "仅 Windows"]
+        "notes": [
+          "依赖 Pillow、pyzbar、pyperclip、keyboard、pywin32、tkinter",
+          "仅 Windows"
+        ]
       },
-      "files": [{"label": "main.py", "path": "scripts/qr_scanner/main.py", "downloadName": "qr_scanner.py"}],
-      "updatedAt": "2026-05-11"
+      "files": [
+        {
+          "label": "main.py",
+          "path": "scripts/qr_scanner/main.py",
+          "downloadName": "qr_scanner.py"
+        }
+      ],
+      "updatedAt": "2026-05-11",
+      "requires": [
+        "Pillow",
+        "pyzbar",
+        "pyperclip",
+        "keyboard"
+      ]
     },
     {
       "id": "random_chinese_string",
       "name": "随机中文字符串",
       "language": "python",
-      "tags": ["随机", "生成器", "文本"],
+      "tags": [
+        "随机",
+        "生成器",
+        "文本"
+      ],
       "description": {
         "summary": "从 Unicode CJK 统一汉字区生成随机中文字符串。",
-        "whatItDoes": ["从 U+4E00~U+9FA5 范围随机选字", "生成指定长度的中文文本"],
-        "usage": ["python main.py"],
+        "whatItDoes": [
+          "从 U+4E00~U+9FA5 范围随机选字",
+          "生成指定长度的中文文本"
+        ],
+        "usage": [
+          "python main.py"
+        ],
         "params": [],
-        "notes": ["纯标准库", "适用于测试数据生成"]
+        "notes": [
+          "纯标准库",
+          "适用于测试数据生成"
+        ]
       },
-      "files": [{"label": "main.py", "path": "scripts/random_chinese_string/main.py", "downloadName": "random_chinese_string.py"}],
-      "updatedAt": "2026-05-11"
+      "files": [
+        {
+          "label": "main.py",
+          "path": "scripts/random_chinese_string/main.py",
+          "downloadName": "random_chinese_string.py"
+        }
+      ],
+      "updatedAt": "2026-05-11",
+      "requires": []
     },
     {
       "id": "random_rename_files",
       "name": "随机重命名文件",
       "language": "python",
-      "tags": ["文件管理", "重命名", "随机"],
+      "tags": [
+        "文件管理",
+        "重命名",
+        "随机"
+      ],
       "description": {
         "summary": "将目录中文件重命名为随机数字。",
-        "whatItDoes": ["两阶段打乱式重命名", "保持扩展名不变"],
-        "usage": ["python main.py"],
+        "whatItDoes": [
+          "两阶段打乱式重命名",
+          "保持扩展名不变"
+        ],
+        "usage": [
+          "python main.py"
+        ],
         "params": [],
-        "notes": ["纯标准库"]
+        "notes": [
+          "纯标准库"
+        ]
       },
-      "files": [{"label": "main.py", "path": "scripts/random_rename_files/main.py", "downloadName": "random_rename_files.py"}],
-      "updatedAt": "2026-05-11"
+      "files": [
+        {
+          "label": "main.py",
+          "path": "scripts/random_rename_files/main.py",
+          "downloadName": "random_rename_files.py"
+        }
+      ],
+      "updatedAt": "2026-05-11",
+      "requires": []
     },
     {
       "id": "random_utf8",
       "name": "随机 UTF-8 字符串",
       "language": "python",
-      "tags": ["随机", "Unicode", "生成器"],
+      "tags": [
+        "随机",
+        "Unicode",
+        "生成器"
+      ],
       "description": {
         "summary": "从非 CJK、非 ASCII 的 Unicode 区块生成随机字符串。",
-        "whatItDoes": ["随机选择 Unicode 区块", "生成带十六进制码点的字符串"],
-        "usage": ["python main.py"],
+        "whatItDoes": [
+          "随机选择 Unicode 区块",
+          "生成带十六进制码点的字符串"
+        ],
+        "usage": [
+          "python main.py"
+        ],
         "params": [],
-        "notes": ["纯标准库", "生成含特殊字符的测试文本"]
+        "notes": [
+          "纯标准库",
+          "生成含特殊字符的测试文本"
+        ]
       },
-      "files": [{"label": "main.py", "path": "scripts/random_utf8/main.py", "downloadName": "random_utf8.py"}],
-      "updatedAt": "2026-05-11"
+      "files": [
+        {
+          "label": "main.py",
+          "path": "scripts/random_utf8/main.py",
+          "downloadName": "random_utf8.py"
+        }
+      ],
+      "updatedAt": "2026-05-11",
+      "requires": []
     },
     {
       "id": "record_folder_info",
       "name": "文件夹信息记录",
       "language": "python",
-      "tags": ["文件管理", "索引", "校验"],
+      "tags": [
+        "文件管理",
+        "索引",
+        "校验"
+      ],
       "description": {
         "summary": "递归遍历目录，计算文件大小和 CRC32，生成索引 CSV。",
-        "whatItDoes": ["递归遍历所有文件", "计算 CRC32 校验", "输出带目录汇总的 CSV"],
-        "usage": ["python main.py"],
+        "whatItDoes": [
+          "递归遍历所有文件",
+          "计算 CRC32 校验",
+          "输出带目录汇总的 CSV"
+        ],
+        "usage": [
+          "python main.py"
+        ],
         "params": [],
-        "notes": ["依赖 tqdm", "生成文件清单含校验和"]
+        "notes": [
+          "依赖 tqdm",
+          "生成文件清单含校验和"
+        ]
       },
-      "files": [{"label": "main.py", "path": "scripts/record_folder_info/main.py", "downloadName": "record_folder_info.py"}],
-      "updatedAt": "2026-05-11"
+      "files": [
+        {
+          "label": "main.py",
+          "path": "scripts/record_folder_info/main.py",
+          "downloadName": "record_folder_info.py"
+        }
+      ],
+      "updatedAt": "2026-05-11",
+      "requires": [
+        "tqdm"
+      ]
     },
     {
       "id": "resolve_shortlink",
       "name": "短链接解析",
       "language": "python",
-      "tags": ["网络", "URL", "解析"],
+      "tags": [
+        "网络",
+        "URL",
+        "解析"
+      ],
       "description": {
         "summary": "将短链接解析为规范视频 URL。",
-        "whatItDoes": ["支持 B站 b23.tv", "支持 YouTube youtu.be"],
-        "usage": ["python main.py"],
+        "whatItDoes": [
+          "支持 B站 b23.tv",
+          "支持 YouTube youtu.be"
+        ],
+        "usage": [
+          "python main.py"
+        ],
         "params": [],
-        "notes": ["依赖 requests"]
+        "notes": [
+          "依赖 requests"
+        ]
       },
-      "files": [{"label": "main.py", "path": "scripts/resolve_shortlink/main.py", "downloadName": "resolve_shortlink.py"}],
-      "updatedAt": "2026-05-11"
+      "files": [
+        {
+          "label": "main.py",
+          "path": "scripts/resolve_shortlink/main.py",
+          "downloadName": "resolve_shortlink.py"
+        }
+      ],
+      "updatedAt": "2026-05-11",
+      "requires": [
+        "requests"
+      ]
     },
     {
       "id": "scatter_plot",
       "name": "散点图数据提取",
       "language": "python",
-      "tags": ["数据可视化", "数据提取", "GUI", "科学"],
+      "tags": [
+        "数据可视化",
+        "数据提取",
+        "GUI",
+        "科学"
+      ],
       "description": {
         "summary": "GUI 交互校准坐标轴，从图片中数字化提取散点数据。",
-        "whatItDoes": ["GUI 交互式坐标轴校准", "散点数据点识别", "输出 CSV 数据"],
-        "usage": ["python main.py"],
+        "whatItDoes": [
+          "GUI 交互式坐标轴校准",
+          "散点数据点识别",
+          "输出 CSV 数据"
+        ],
+        "usage": [
+          "python main.py"
+        ],
         "params": [],
-        "notes": ["依赖 matplotlib、pandas、numpy", "scikit-image 可选", "从论文截图提取数值数据"]
+        "notes": [
+          "依赖 matplotlib、pandas、numpy",
+          "scikit-image 可选",
+          "从论文截图提取数值数据"
+        ]
       },
-      "files": [{"label": "main.py", "path": "scripts/scatter_plot/main.py", "downloadName": "scatter_plot.py"}],
-      "updatedAt": "2026-05-11"
+      "files": [
+        {
+          "label": "main.py",
+          "path": "scripts/scatter_plot/main.py",
+          "downloadName": "scatter_plot.py"
+        }
+      ],
+      "updatedAt": "2026-05-11",
+      "requires": [
+        "matplotlib",
+        "pandas",
+        "numpy"
+      ]
     },
     {
       "id": "url_chinese_to_hex",
       "name": "URL 中文转十六进制",
       "language": "python",
-      "tags": ["URL", "编码", "剪贴板"],
+      "tags": [
+        "URL",
+        "编码",
+        "剪贴板"
+      ],
       "description": {
         "summary": "将剪贴板中文字符进行百分号编码，保留 ASCII。",
-        "whatItDoes": ["识别中文字符", "转换为 %XX 十六进制格式", "结果写回剪贴板"],
-        "usage": ["python main.py"],
+        "whatItDoes": [
+          "识别中文字符",
+          "转换为 %XX 十六进制格式",
+          "结果写回剪贴板"
+        ],
+        "usage": [
+          "python main.py"
+        ],
         "params": [],
-        "notes": ["依赖 pyperclip"]
+        "notes": [
+          "依赖 pyperclip"
+        ]
       },
-      "files": [{"label": "main.py", "path": "scripts/url_chinese_to_hex/main.py", "downloadName": "url_chinese_to_hex.py"}],
-      "updatedAt": "2026-05-11"
+      "files": [
+        {
+          "label": "main.py",
+          "path": "scripts/url_chinese_to_hex/main.py",
+          "downloadName": "url_chinese_to_hex.py"
+        }
+      ],
+      "updatedAt": "2026-05-11",
+      "requires": [
+        "pyperclip"
+      ]
     },
     {
       "id": "word_freq_cloud",
       "name": "词频云图",
       "language": "python",
-      "tags": ["NLP", "可视化", "词云", "中文"],
+      "tags": [
+        "NLP",
+        "可视化",
+        "词云",
+        "中文"
+      ],
       "description": {
         "summary": "CSV 文本列中文分词后并行生成词云图片。",
-        "whatItDoes": ["读取 CSV 文本列", "jieba 中文分词", "并行生成词云图"],
-        "usage": ["python main.py"],
+        "whatItDoes": [
+          "读取 CSV 文本列",
+          "jieba 中文分词",
+          "并行生成词云图"
+        ],
+        "usage": [
+          "python main.py"
+        ],
         "params": [],
-        "notes": ["依赖 jieba_next、wordcloud、requests"]
+        "notes": [
+          "依赖 jieba_next、wordcloud、requests"
+        ]
       },
-      "files": [{"label": "main.py", "path": "scripts/word_freq_cloud/main.py", "downloadName": "word_freq_cloud.py"}],
-      "updatedAt": "2026-05-11"
+      "files": [
+        {
+          "label": "main.py",
+          "path": "scripts/word_freq_cloud/main.py",
+          "downloadName": "word_freq_cloud.py"
+        }
+      ],
+      "updatedAt": "2026-05-11",
+      "requires": [
+        "jieba_next",
+        "wordcloud",
+        "requests"
+      ]
     }
   ]
 }

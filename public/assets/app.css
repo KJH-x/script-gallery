@@ -291,9 +291,52 @@ html[data-theme="light"] .script-card:hover {
 }
 
 .script-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-size: 0.75rem;
   color: var(--muted);
   margin-bottom: 12px;
+}
+
+.dep-badge {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-button);
+  white-space: nowrap;
+}
+
+.dep-badge--stdlib {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.dep-badge--external {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+html[data-theme="dark"] .dep-badge--stdlib {
+  background: #052e16;
+  color: #86efac;
+}
+
+html[data-theme="dark"] .dep-badge--external {
+  background: #451a03;
+  color: #fcd34d;
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-theme="system"] .dep-badge--stdlib {
+    background: #052e16;
+    color: #86efac;
+  }
+
+  html[data-theme="system"] .dep-badge--external {
+    background: #451a03;
+    color: #fcd34d;
+  }
 }
 
 .script-card__tags {
