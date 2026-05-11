@@ -1,0 +1,37 @@
+{
+  "id": "image_watermark",
+  "name": "图片水印工具函数",
+  "language": "python",
+  "tags": [
+    "图片处理",
+    "水印",
+    "工具库"
+  ],
+  "requires": [
+    "Pillow",
+    "numpy"
+  ],
+  "description": {
+    "summary": "工具函数：降低图片 HSV 亮度并可添加文字水印。",
+    "whatItDoes": [
+      "调整 HSV 亮度",
+      "可选文字水印叠加"
+    ],
+    "usage": [
+      "作为模块导入使用"
+    ],
+    "params": [],
+    "notes": [
+      "依赖 Pillow、numpy",
+      "提供基础函数供其他脚本调用"
+    ]
+  },
+  "files": [
+    {
+      "label": "main.py",
+      "path": "scripts/image_watermark/main.py",
+      "downloadName": "image_watermark.py"
+    }
+  ],
+  "updatedAt": "2026-05-11"
+}

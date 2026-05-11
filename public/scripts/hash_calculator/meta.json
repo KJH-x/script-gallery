@@ -1,0 +1,35 @@
+{
+  "id": "hash_calculator",
+  "name": "文件哈希计算器",
+  "language": "python",
+  "tags": [
+    "哈希",
+    "安全",
+    "文件工具"
+  ],
+  "requires": [],
+  "description": {
+    "summary": "对文件计算 CRC32、MD5、SHA1、SHA256、SHA512 并显示进度。",
+    "whatItDoes": [
+      "支持拖拽文件路径输入",
+      "计算多种哈希值",
+      "显示读取进度"
+    ],
+    "usage": [
+      "python main.py"
+    ],
+    "params": [],
+    "notes": [
+      "纯标准库",
+      "拖拽文件到终端窗口即可计算"
+    ]
+  },
+  "files": [
+    {
+      "label": "main.py",
+      "path": "scripts/hash_calculator/main.py",
+      "downloadName": "hash_calculator.py"
+    }
+  ],
+  "updatedAt": "2026-05-11"
+}

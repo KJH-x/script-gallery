@@ -1,29 +1,25 @@
-import { readdirSync, readFileSync, statSync, writeFileSync } from "fs";
+import { readdirSync, readFileSync, existsSync, writeFileSync } from "fs";
 import { resolve, join, dirname } from "path";
 import { fileURLToPath } from "url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const scriptsDir = resolve(__dirname, "../public/scripts");
-const outputPath = join(scriptsDir, "scripts.generated.json");
+const outputPath = join(scriptsDir, "index.json");
 
 console.log("[generate-index] 扫描目录:", scriptsDir);
 
 function findMainFile(dirPath) {
-  const entries = readdirSync(dirPath);
-  for (const entry of entries) {
-    if (/^main\./.test(entry)) {
-      return entry;
-    }
-  }
-  return null;
-}
-
-function readReadme(dirPath) {
   try {
-    return readFileSync(join(dirPath, "README.md"), "utf-8");
+    const entries = readdirSync(dirPath);
+    for (const entry of entries) {
+      if (/^main\./.test(entry)) {
+        return entry;
+      }
+    }
   } catch {
     return null;
   }
+  return null;
 }
 
 function detectLanguage(filename) {
@@ -43,8 +39,53 @@ function detectLanguage(filename) {
   return map[ext] || ext;
 }
 
+function readMetaJson(dirPath) {
+  const metaPath = join(dirPath, "meta.json");
+  if (!existsSync(metaPath)) return null;
+
+  try {
+    const raw = readFileSync(metaPath, "utf-8");
+    return JSON.parse(raw);
+  } catch (error) {
+    console.warn(`  [警告] ${metaPath} 解析失败: ${error.message}`);
+    return null;
+  }
+}
+
+function buildFallbackEntry(dirName, dirPath) {
+  const mainFile = findMainFile(dirPath);
+
+  const entry = {
+    id: dirName,
+    name: dirName,
+    language: detectLanguage(mainFile) || "unknown",
+    tags: [],
+    requires: [],
+    description: {
+      summary: "",
+      whatItDoes: [],
+      usage: [],
+      params: [],
+      notes: [],
+    },
+    files: [],
+    updatedAt: new Date().toISOString().slice(0, 10),
+  };
+
+  if (mainFile) {
+    entry.files.push({
+      label: mainFile,
+      path: `scripts/${dirName}/${mainFile}`,
+      downloadName: `${dirName}-${mainFile}`,
+    });
+  }
+
+  return entry;
+}
+
 function generate() {
   const scripts = [];
+  let autoCount = 0;
 
   let entries;
   try {
@@ -58,90 +99,40 @@ function generate() {
     if (!entry.isDirectory()) continue;
 
     const dirPath = join(scriptsDir, entry.name);
-    const mainFile = findMainFile(dirPath);
-    const readmeContent = readReadme(dirPath);
+    const meta = readMetaJson(dirPath);
 
-    const scriptEntry = {
-      id: entry.name,
-      name: entry.name,
-      language: detectLanguage(mainFile) || "unknown",
-      tags: [],
-      description: {
-        summary: readmeContent
-          ? (readmeContent.match(/^# (.+)$/m) || [])[1]?.trim() || ""
-          : "",
-        whatItDoes: [],
-        usage: [],
-        params: [],
-        notes: [],
-      },
-      files: [],
-      updatedAt: new Date().toISOString().slice(0, 10),
-    };
-
-    if (mainFile) {
-      scriptEntry.files.push({
-        label: mainFile,
-        path: `scripts/${entry.name}/${mainFile}`,
-        downloadName: `${entry.name}-${mainFile}`,
-      });
-    }
-
-    if (readmeContent) {
-      const readmeLines = readmeContent.split("\n");
-      let inUsage = false;
-      let inParams = false;
-      let inWhat = false;
-
-      for (const line of readmeLines) {
-        const trimmed = line.trim();
-
-        if (/^## 运行|^## Usage|^## 用法/i.test(trimmed)) {
-          inUsage = true;
-          inWhat = false;
-          inParams = false;
-          continue;
-        }
-
-        if (/^## 参数|^## 选项|^## Options/i.test(trimmed)) {
-          inParams = true;
-          inUsage = false;
-          inWhat = false;
-          continue;
-        }
-
-        if (/^## 功能|^## 注意|^## 说明/i.test(trimmed)) {
-          inUsage = false;
-          inParams = false;
-          inWhat = false;
-          continue;
-        }
-
-        if (inUsage && trimmed.startsWith("```")) {
-          continue;
-        }
-
-        if (inUsage && trimmed && !trimmed.startsWith("```") && !trimmed.startsWith("#")) {
-          scriptEntry.description.usage.push(trimmed);
+    if (meta) {
+      if (!meta.id) meta.id = entry.name;
+      if (!meta.files || meta.files.length === 0) {
+        const mainFile = findMainFile(dirPath);
+        if (mainFile) {
+          meta.files = [{
+            label: mainFile,
+            path: `scripts/${entry.name}/${mainFile}`,
+            downloadName: `${entry.name}-${mainFile}`,
+          }];
         }
       }
+      scripts.push(meta);
+    } else {
+      console.warn(`  [自动生成] ${entry.name} (无 meta.json，使用自动检测)`);
+      scripts.push(buildFallbackEntry(entry.name, dirPath));
+      autoCount++;
     }
-
-    scripts.push(scriptEntry);
   }
 
   const output = {
     version: 1,
-    title: "小脚本工具箱（自动生成）",
+    title: "小脚本工具箱",
     updatedAt: new Date().toISOString().slice(0, 10),
     scripts,
   };
 
   writeFileSync(outputPath, JSON.stringify(output, null, 2), "utf-8");
   console.log(`[generate-index] 已生成: ${outputPath}`);
-  console.log(`[generate-index] 包含 ${scripts.length} 个脚本条目`);
-  console.log("[generate-index] 注意：这是辅助工具生成的模板文件，不会覆盖 index.json。");
-  console.log("[generate-index] 如需用于生产，请将内容合并到 index.json 并手工完善字段。");
+  console.log(`[generate-index] 包含 ${scripts.length} 个脚本条目（meta.json: ${scripts.length - autoCount}, 自动检测: ${autoCount}）`);
+  console.log("[generate-index] 提示: 每个脚本子目录下的 meta.json 是元数据源。");
+  console.log("[generate-index]       编辑 meta.json 后运行 npm run generate:index 重新聚合。");
 }
 
 generate();

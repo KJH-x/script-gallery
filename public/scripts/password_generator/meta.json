@@ -1,0 +1,34 @@
+{
+  "id": "password_generator",
+  "name": "随机密码生成器",
+  "language": "python",
+  "tags": [
+    "安全",
+    "工具",
+    "生成器"
+  ],
+  "requires": [],
+  "description": {
+    "summary": "生成带约束的随机密码。",
+    "whatItDoes": [
+      "随机组合大小写字母、数字、符号",
+      "防止连续相同字符",
+      "防止同类字符连续出现"
+    ],
+    "usage": [
+      "python main.py"
+    ],
+    "params": [],
+    "notes": [
+      "纯标准库"
+    ]
+  },
+  "files": [
+    {
+      "label": "main.py",
+      "path": "scripts/password_generator/main.py",
+      "downloadName": "password_generator.py"
+    }
+  ],
+  "updatedAt": "2026-05-11"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "record_folder_info",
+  "name": "文件夹信息记录",
+  "language": "python",
+  "tags": [
+    "文件管理",
+    "索引",
+    "校验"
+  ],
+  "requires": [
+    "tqdm"
+  ],
+  "description": {
+    "summary": "递归遍历目录，计算文件大小和 CRC32，生成索引 CSV。",
+    "whatItDoes": [
+      "递归遍历所有文件",
+      "计算 CRC32 校验",
+      "输出带目录汇总的 CSV"
+    ],
+    "usage": [
+      "python main.py"
+    ],
+    "params": [],
+    "notes": [
+      "依赖 tqdm",
+      "生成文件清单含校验和"
+    ]
+  },
+  "files": [
+    {
+      "label": "main.py",
+      "path": "scripts/record_folder_info/main.py",
+      "downloadName": "record_folder_info.py"
+    }
+  ],
+  "updatedAt": "2026-05-11"
+}

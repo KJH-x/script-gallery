@@ -1,0 +1,37 @@
+{
+  "id": "list_dedup_clipboard",
+  "name": "剪贴板去重",
+  "language": "python",
+  "tags": [
+    "文本处理",
+    "剪贴板",
+    "工具"
+  ],
+  "requires": [
+    "pyperclip"
+  ],
+  "description": {
+    "summary": "去除剪贴板中的重复行，显示差异统计。",
+    "whatItDoes": [
+      "读取剪贴板文本",
+      "去除重复行",
+      "显示去重前后行数差异",
+      "结果写回剪贴板"
+    ],
+    "usage": [
+      "python main.py"
+    ],
+    "params": [],
+    "notes": [
+      "依赖 pyperclip"
+    ]
+  },
+  "files": [
+    {
+      "label": "main.py",
+      "path": "scripts/list_dedup_clipboard/main.py",
+      "downloadName": "list_dedup_clipboard.py"
+    }
+  ],
+  "updatedAt": "2026-05-11"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "rename-files",
+  "name": "批量重命名文件",
+  "language": "python",
+  "tags": [
+    "文件处理",
+    "批量操作"
+  ],
+  "requires": [],
+  "description": {
+    "summary": "按规则批量重命名指定目录下的文件。",
+    "whatItDoes": [
+      "扫描指定目录内的普通文件",
+      "支持统一前缀、后缀和序号格式",
+      "支持 dry-run 预览，降低误操作风险"
+    ],
+    "usage": [
+      "python main.py ./photos --prefix trip_ --dry-run",
+      "python main.py ./photos --prefix trip_ --start 100"
+    ],
+    "params": [
+      {
+        "name": "path",
+        "required": true,
+        "desc": "目标文件夹路径"
+      },
+      {
+        "name": "--prefix",
+        "required": false,
+        "desc": "给新文件名添加前缀"
+      },
+      {
+        "name": "--suffix",
+        "required": false,
+        "desc": "给新文件名添加后缀（不含扩展名）"
+      },
+      {
+        "name": "--start",
+        "required": false,
+        "desc": "序号起始值，默认 1"
+      },
+      {
+        "name": "--dry-run",
+        "required": false,
+        "desc": "只预览，不真正重命名"
+      }
+    ],
+    "notes": [
+      "首次运行建议加 --dry-run",
+      "不会递归处理子目录",
+      "重命名不会改变文件扩展名"
+    ]
+  },
+  "files": [
+    {
+      "label": "main.py",
+      "path": "scripts/rename-files/main.py",
+      "downloadName": "rename-files.py"
+    }
+  ],
+  "updatedAt": "2026-05-10"
+}

@@ -1,0 +1,67 @@
+{
+  "id": "image-resize",
+  "name": "批量调整图片尺寸",
+  "language": "python",
+  "tags": [
+    "图片处理",
+    "批量操作"
+  ],
+  "requires": [
+    "Pillow"
+  ],
+  "description": {
+    "summary": "批量将图片按指定宽度或比例缩放，支持保持宽高比。",
+    "whatItDoes": [
+      "遍历目录中的所有图片文件",
+      "按指定宽度等比缩放",
+      "支持按百分比缩放",
+      "可选择输出格式"
+    ],
+    "usage": [
+      "python main.py ./photos --width 800",
+      "python main.py ./photos --scale 50 --output ./resized",
+      "python main.py ./photos --width 1024 --format png"
+    ],
+    "params": [
+      {
+        "name": "path",
+        "required": true,
+        "desc": "图片所在目录路径"
+      },
+      {
+        "name": "--width",
+        "required": false,
+        "desc": "目标宽度（像素），高度等比缩放"
+      },
+      {
+        "name": "--scale",
+        "required": false,
+        "desc": "缩放百分比，如 50 表示缩小到 50%"
+      },
+      {
+        "name": "--output",
+        "required": false,
+        "desc": "输出目录，默认在源目录下创建 resized 子目录"
+      },
+      {
+        "name": "--format",
+        "required": false,
+        "desc": "输出格式（如 png, jpg, webp），默认保持原格式"
+      }
+    ],
+    "notes": [
+      "需要安装 Pillow：pip install Pillow",
+      "支持的图片格式：JPG, PNG, WebP, BMP, GIF",
+      "缩放时自动保持宽高比",
+      "使用 LANCZOS 重采样保证图片质量"
+    ]
+  },
+  "files": [
+    {
+      "label": "main.py",
+      "path": "scripts/image-resize/main.py",
+      "downloadName": "image-resize.py"
+    }
+  ],
+  "updatedAt": "2026-05-08"
+}

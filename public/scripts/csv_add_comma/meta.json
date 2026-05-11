@@ -1,0 +1,34 @@
+{
+  "id": "csv_add_comma",
+  "name": "CSV 添加逗号",
+  "language": "python",
+  "tags": [
+    "文本处理",
+    "CSV"
+  ],
+  "requires": [],
+  "description": {
+    "summary": "使用正则将文本文件每行末尾追加逗号，保存为 .csv 文件。",
+    "whatItDoes": [
+      "读取文本文件",
+      "每行末尾追加逗号",
+      "保存为 CSV 格式"
+    ],
+    "usage": [
+      "python main.py"
+    ],
+    "params": [],
+    "notes": [
+      "纯标准库",
+      "快速将行式文本转换为 CSV 格式"
+    ]
+  },
+  "files": [
+    {
+      "label": "main.py",
+      "path": "scripts/csv_add_comma/main.py",
+      "downloadName": "csv_add_comma.py"
+    }
+  ],
+  "updatedAt": "2026-05-11"
+}

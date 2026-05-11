@@ -1,0 +1,34 @@
+{
+  "id": "file_group_by_ext",
+  "name": "按扩展名分组文件",
+  "language": "python",
+  "tags": [
+    "文件管理",
+    "整理"
+  ],
+  "requires": [],
+  "description": {
+    "summary": "将相同基本名的文件归组（3+个），移入子目录。",
+    "whatItDoes": [
+      "扫描目录中的文件",
+      "按基本名（忽略扩展名）分组",
+      "组内 ≥3 个文件则移入子目录"
+    ],
+    "usage": [
+      "python main.py"
+    ],
+    "params": [],
+    "notes": [
+      "纯标准库",
+      "适合整理同一内容的多格式文件（.mp4+.srt+.ass）"
+    ]
+  },
+  "files": [
+    {
+      "label": "main.py",
+      "path": "scripts/file_group_by_ext/main.py",
+      "downloadName": "file_group_by_ext.py"
+    }
+  ],
+  "updatedAt": "2026-05-11"
+}

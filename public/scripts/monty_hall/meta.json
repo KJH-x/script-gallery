@@ -1,0 +1,37 @@
+{
+  "id": "monty_hall",
+  "name": "蒙提霍尔问题模拟",
+  "language": "python",
+  "tags": [
+    "模拟",
+    "数学",
+    "概率"
+  ],
+  "requires": [
+    "tqdm"
+  ],
+  "description": {
+    "summary": "模拟广义蒙提霍尔问题（3-49 扇门），验证概率结论。",
+    "whatItDoes": [
+      "模拟 N 扇门概率场景",
+      "对比换/不换门的胜率",
+      "Monte Carlo 验证"
+    ],
+    "usage": [
+      "python main.py"
+    ],
+    "params": [],
+    "notes": [
+      "依赖 tqdm（进度条）",
+      "经典条件概率实验"
+    ]
+  },
+  "files": [
+    {
+      "label": "main.py",
+      "path": "scripts/monty_hall/main.py",
+      "downloadName": "monty_hall.py"
+    }
+  ],
+  "updatedAt": "2026-05-11"
+}

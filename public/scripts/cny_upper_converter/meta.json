@@ -1,0 +1,37 @@
+{
+  "id": "cny_upper_converter",
+  "name": "人民币大写转换",
+  "language": "python",
+  "tags": [
+    "财务",
+    "转换",
+    "剪贴板"
+  ],
+  "requires": [
+    "pyperclip"
+  ],
+  "description": {
+    "summary": "将阿拉伯数字转换为中文大写金额（财务记法）并复制到剪贴板。",
+    "whatItDoes": [
+      "阿拉伯数字转中文大写",
+      "自动复制到剪贴板",
+      "支持小数（角、分）"
+    ],
+    "usage": [
+      "python main.py"
+    ],
+    "params": [],
+    "notes": [
+      "依赖 pyperclip",
+      "输入 12345.67 → 壹万贰仟叁佰肆拾伍元陆角柒分"
+    ]
+  },
+  "files": [
+    {
+      "label": "main.py",
+      "path": "scripts/cny_upper_converter/main.py",
+      "downloadName": "cny_upper_converter.py"
+    }
+  ],
+  "updatedAt": "2026-05-11"
+}

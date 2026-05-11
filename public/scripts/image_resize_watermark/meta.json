@@ -1,0 +1,38 @@
+{
+  "id": "image_resize_watermark",
+  "name": "图片水印（批量）",
+  "language": "python",
+  "tags": [
+    "图片处理",
+    "水印",
+    "GPU"
+  ],
+  "requires": [
+    "Pillow",
+    "cupy"
+  ],
+  "description": {
+    "summary": "降低图片亮度并从文件名提取文字添加水印，支持 GPU 并行。",
+    "whatItDoes": [
+      "降低图片 HSV 亮度",
+      "从文件名提取水印文字",
+      "GPU（cupy）并行加速"
+    ],
+    "usage": [
+      "python main.py"
+    ],
+    "params": [],
+    "notes": [
+      "依赖 Pillow、cupy",
+      "批量给图片添加低亮度效果和文字水印"
+    ]
+  },
+  "files": [
+    {
+      "label": "main.py",
+      "path": "scripts/image_resize_watermark/main.py",
+      "downloadName": "image_resize_watermark.py"
+    }
+  ],
+  "updatedAt": "2026-05-11"
+}

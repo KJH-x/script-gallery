@@ -1,0 +1,34 @@
+{
+  "id": "bpm_calculator",
+  "name": "BPM 计算器",
+  "language": "python",
+  "tags": [
+    "音频",
+    "工具"
+  ],
+  "requires": [],
+  "description": {
+    "summary": "通过键盘敲击实时计算 BPM（每分钟节拍数）。",
+    "whatItDoes": [
+      "实时监听键盘敲击",
+      "计算每次敲击间隔",
+      "输出平均 BPM 值"
+    ],
+    "usage": [
+      "python main.py"
+    ],
+    "params": [],
+    "notes": [
+      "纯标准库，无外部依赖",
+      "按节奏敲击键盘任意键"
+    ]
+  },
+  "files": [
+    {
+      "label": "main.py",
+      "path": "scripts/bpm_calculator/main.py",
+      "downloadName": "bpm_calculator.py"
+    }
+  ],
+  "updatedAt": "2026-05-11"
+}

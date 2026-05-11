@@ -1,0 +1,36 @@
+{
+  "id": "url_chinese_to_hex",
+  "name": "URL 中文转十六进制",
+  "language": "python",
+  "tags": [
+    "URL",
+    "编码",
+    "剪贴板"
+  ],
+  "requires": [
+    "pyperclip"
+  ],
+  "description": {
+    "summary": "将剪贴板中文字符进行百分号编码，保留 ASCII。",
+    "whatItDoes": [
+      "识别中文字符",
+      "转换为 %XX 十六进制格式",
+      "结果写回剪贴板"
+    ],
+    "usage": [
+      "python main.py"
+    ],
+    "params": [],
+    "notes": [
+      "依赖 pyperclip"
+    ]
+  },
+  "files": [
+    {
+      "label": "main.py",
+      "path": "scripts/url_chinese_to_hex/main.py",
+      "downloadName": "url_chinese_to_hex.py"
+    }
+  ],
+  "updatedAt": "2026-05-11"
+}

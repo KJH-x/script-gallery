@@ -1,0 +1,39 @@
+{
+  "id": "word_freq_cloud",
+  "name": "词频云图",
+  "language": "python",
+  "tags": [
+    "NLP",
+    "可视化",
+    "词云",
+    "中文"
+  ],
+  "requires": [
+    "jieba_next",
+    "wordcloud",
+    "requests"
+  ],
+  "description": {
+    "summary": "CSV 文本列中文分词后并行生成词云图片。",
+    "whatItDoes": [
+      "读取 CSV 文本列",
+      "jieba 中文分词",
+      "并行生成词云图"
+    ],
+    "usage": [
+      "python main.py"
+    ],
+    "params": [],
+    "notes": [
+      "依赖 jieba_next、wordcloud、requests"
+    ]
+  },
+  "files": [
+    {
+      "label": "main.py",
+      "path": "scripts/word_freq_cloud/main.py",
+      "downloadName": "word_freq_cloud.py"
+    }
+  ],
+  "updatedAt": "2026-05-11"
+}

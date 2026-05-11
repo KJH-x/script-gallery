@@ -1,0 +1,60 @@
+{
+  "id": "clean-csv",
+  "name": "CSV 数据清洗",
+  "language": "javascript",
+  "tags": [
+    "数据处理",
+    "CSV",
+    "Node.js"
+  ],
+  "requires": [],
+  "description": {
+    "summary": "从 CSV 文件中清洗数据：去除多余空白、移除空行、可选择过滤列。",
+    "whatItDoes": [
+      "读取 CSV 文件并解析",
+      "去除每个字段前后空白",
+      "移除全空行",
+      "可选指定输出列"
+    ],
+    "usage": [
+      "node main.js data.csv",
+      "node main.js data.csv --columns name,email,phone",
+      "node main.js data.csv --output cleaned.csv"
+    ],
+    "params": [
+      {
+        "name": "input",
+        "required": true,
+        "desc": "输入 CSV 文件路径"
+      },
+      {
+        "name": "--columns",
+        "required": false,
+        "desc": "逗号分隔的保留列名列表"
+      },
+      {
+        "name": "--output",
+        "required": false,
+        "desc": "输出文件路径，默认输出到标准输出"
+      },
+      {
+        "name": "--delimiter",
+        "required": false,
+        "desc": "CSV 分隔符，默认逗号"
+      }
+    ],
+    "notes": [
+      "需要 Node.js 环境运行",
+      "仅处理 UTF-8 编码文件",
+      "首行必须为表头"
+    ]
+  },
+  "files": [
+    {
+      "label": "main.js",
+      "path": "scripts/clean-csv/main.js",
+      "downloadName": "clean-csv.js"
+    }
+  ],
+  "updatedAt": "2026-05-09"
+}

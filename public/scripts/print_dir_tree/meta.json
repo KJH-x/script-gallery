@@ -1,0 +1,34 @@
+{
+  "id": "print_dir_tree",
+  "name": "目录树打印",
+  "language": "python",
+  "tags": [
+    "文件管理",
+    "清单",
+    "树"
+  ],
+  "requires": [],
+  "description": {
+    "summary": "递归打印目录文件树到带日期戳的文本文件。",
+    "whatItDoes": [
+      "递归遍历目录",
+      "使用中文制表符绘制树形结构",
+      "输出到带日期的文本文件"
+    ],
+    "usage": [
+      "python main.py"
+    ],
+    "params": [],
+    "notes": [
+      "纯标准库"
+    ]
+  },
+  "files": [
+    {
+      "label": "main.py",
+      "path": "scripts/print_dir_tree/main.py",
+      "downloadName": "print_dir_tree.py"
+    }
+  ],
+  "updatedAt": "2026-05-11"
+}

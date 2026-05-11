@@ -1,0 +1,35 @@
+{
+  "id": "merge_alpha_png",
+  "name": "Alpha 通道合并",
+  "language": "python",
+  "tags": [
+    "图片处理",
+    "Alpha通道"
+  ],
+  "requires": [
+    "Pillow"
+  ],
+  "description": {
+    "summary": "将灰度 Alpha 蒙版合并到彩色 PNG 图片中并输出。",
+    "whatItDoes": [
+      "读取彩色图片和灰度蒙版",
+      "将灰度图作为 Alpha 通道",
+      "输出去背 PNG"
+    ],
+    "usage": [
+      "python main.py"
+    ],
+    "params": [],
+    "notes": [
+      "依赖 Pillow"
+    ]
+  },
+  "files": [
+    {
+      "label": "main.py",
+      "path": "scripts/merge_alpha_png/main.py",
+      "downloadName": "merge_alpha_png.py"
+    }
+  ],
+  "updatedAt": "2026-05-11"
+}

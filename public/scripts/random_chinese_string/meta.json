@@ -1,0 +1,34 @@
+{
+  "id": "random_chinese_string",
+  "name": "随机中文字符串",
+  "language": "python",
+  "tags": [
+    "随机",
+    "生成器",
+    "文本"
+  ],
+  "requires": [],
+  "description": {
+    "summary": "从 Unicode CJK 统一汉字区生成随机中文字符串。",
+    "whatItDoes": [
+      "从 U+4E00~U+9FA5 范围随机选字",
+      "生成指定长度的中文文本"
+    ],
+    "usage": [
+      "python main.py"
+    ],
+    "params": [],
+    "notes": [
+      "纯标准库",
+      "适用于测试数据生成"
+    ]
+  },
+  "files": [
+    {
+      "label": "main.py",
+      "path": "scripts/random_chinese_string/main.py",
+      "downloadName": "random_chinese_string.py"
+    }
+  ],
+  "updatedAt": "2026-05-11"
+}

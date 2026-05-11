@@ -1,0 +1,40 @@
+{
+  "id": "get_bing_wallpaper",
+  "name": "必应每日壁纸下载",
+  "language": "python",
+  "tags": [
+    "壁纸",
+    "下载",
+    "图片处理"
+  ],
+  "requires": [
+    "requests",
+    "Pillow",
+    "numpy"
+  ],
+  "description": {
+    "summary": "下载必应每日壁纸，支持亮度调整和水印添加。",
+    "whatItDoes": [
+      "下载必应每日壁纸",
+      "降低亮度",
+      "添加文字水印",
+      "支持 cookie 和代理"
+    ],
+    "usage": [
+      "python main.py"
+    ],
+    "params": [],
+    "notes": [
+      "依赖 requests、Pillow、numpy",
+      "需修改代码中的保存路径配置"
+    ]
+  },
+  "files": [
+    {
+      "label": "main.py",
+      "path": "scripts/get_bing_wallpaper/main.py",
+      "downloadName": "get_bing_wallpaper.py"
+    }
+  ],
+  "updatedAt": "2026-05-11"
+}

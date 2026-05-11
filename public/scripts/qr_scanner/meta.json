@@ -1,0 +1,41 @@
+{
+  "id": "qr_scanner",
+  "name": "QR 码扫描器",
+  "language": "python",
+  "tags": [
+    "QR码",
+    "扫描",
+    "GUI",
+    "剪贴板"
+  ],
+  "requires": [
+    "Pillow",
+    "pyzbar",
+    "pyperclip",
+    "keyboard"
+  ],
+  "description": {
+    "summary": "GUI 热键截屏扫描 QR 码，内容复制到剪贴板。",
+    "whatItDoes": [
+      "热键触发屏幕截图",
+      "pyzbar 识别 QR 码",
+      "结果自动复制到剪贴板"
+    ],
+    "usage": [
+      "python main.py"
+    ],
+    "params": [],
+    "notes": [
+      "依赖 Pillow、pyzbar、pyperclip、keyboard、pywin32、tkinter",
+      "仅 Windows"
+    ]
+  },
+  "files": [
+    {
+      "label": "main.py",
+      "path": "scripts/qr_scanner/main.py",
+      "downloadName": "qr_scanner.py"
+    }
+  ],
+  "updatedAt": "2026-05-11"
+}

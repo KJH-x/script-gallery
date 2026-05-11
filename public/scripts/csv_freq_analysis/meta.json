@@ -1,0 +1,37 @@
+{
+  "id": "csv_freq_analysis",
+  "name": "CSV 频率分析",
+  "language": "python",
+  "tags": [
+    "数据可视化",
+    "统计",
+    "数据分析"
+  ],
+  "requires": [
+    "matplotlib",
+    "numpy"
+  ],
+  "description": {
+    "summary": "读取 CSV 数据，计算统计并绘制柱状图。",
+    "whatItDoes": [
+      "读取 CSV 数据",
+      "频率统计",
+      "matplotlib 绘制柱状图"
+    ],
+    "usage": [
+      "python main.py"
+    ],
+    "params": [],
+    "notes": [
+      "依赖 matplotlib、numpy"
+    ]
+  },
+  "files": [
+    {
+      "label": "main.py",
+      "path": "scripts/csv_freq_analysis/main.py",
+      "downloadName": "csv_freq_analysis.py"
+    }
+  ],
+  "updatedAt": "2026-05-11"
+}

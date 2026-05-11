@@ -1,0 +1,33 @@
+{
+  "id": "random_rename_files",
+  "name": "随机重命名文件",
+  "language": "python",
+  "tags": [
+    "文件管理",
+    "重命名",
+    "随机"
+  ],
+  "requires": [],
+  "description": {
+    "summary": "将目录中文件重命名为随机数字。",
+    "whatItDoes": [
+      "两阶段打乱式重命名",
+      "保持扩展名不变"
+    ],
+    "usage": [
+      "python main.py"
+    ],
+    "params": [],
+    "notes": [
+      "纯标准库"
+    ]
+  },
+  "files": [
+    {
+      "label": "main.py",
+      "path": "scripts/random_rename_files/main.py",
+      "downloadName": "random_rename_files.py"
+    }
+  ],
+  "updatedAt": "2026-05-11"
+}

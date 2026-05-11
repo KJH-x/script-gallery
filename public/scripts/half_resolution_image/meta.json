@@ -1,0 +1,36 @@
+{
+  "id": "half_resolution_image",
+  "name": "半分辨率图片",
+  "language": "python",
+  "tags": [
+    "图片处理",
+    "缩放"
+  ],
+  "requires": [
+    "Pillow"
+  ],
+  "description": {
+    "summary": "将图片宽高各缩小一半，保存为 JPG。",
+    "whatItDoes": [
+      "读取图片",
+      "宽高各除以 2",
+      "输出为 JPG 格式"
+    ],
+    "usage": [
+      "python main.py"
+    ],
+    "params": [],
+    "notes": [
+      "依赖 Pillow",
+      "快速降低分辨率以减小文件大小"
+    ]
+  },
+  "files": [
+    {
+      "label": "main.py",
+      "path": "scripts/half_resolution_image/main.py",
+      "downloadName": "half_resolution_image.py"
+    }
+  ],
+  "updatedAt": "2026-05-11"
+}

@@ -1,0 +1,41 @@
+{
+  "id": "scatter_plot",
+  "name": "散点图数据提取",
+  "language": "python",
+  "tags": [
+    "数据可视化",
+    "数据提取",
+    "GUI",
+    "科学"
+  ],
+  "requires": [
+    "matplotlib",
+    "pandas",
+    "numpy"
+  ],
+  "description": {
+    "summary": "GUI 交互校准坐标轴，从图片中数字化提取散点数据。",
+    "whatItDoes": [
+      "GUI 交互式坐标轴校准",
+      "散点数据点识别",
+      "输出 CSV 数据"
+    ],
+    "usage": [
+      "python main.py"
+    ],
+    "params": [],
+    "notes": [
+      "依赖 matplotlib、pandas、numpy",
+      "scikit-image 可选",
+      "从论文截图提取数值数据"
+    ]
+  },
+  "files": [
+    {
+      "label": "main.py",
+      "path": "scripts/scatter_plot/main.py",
+      "downloadName": "scatter_plot.py"
+    }
+  ],
+  "updatedAt": "2026-05-11"
+}

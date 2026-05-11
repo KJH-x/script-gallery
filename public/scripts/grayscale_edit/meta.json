@@ -1,0 +1,35 @@
+{
+  "id": "grayscale_edit",
+  "name": "灰度编辑（纯黑化）",
+  "language": "python",
+  "tags": [
+    "图片处理"
+  ],
+  "requires": [
+    "Pillow"
+  ],
+  "description": {
+    "summary": "逐像素将图片转换为纯黑色。",
+    "whatItDoes": [
+      "读取图片文件",
+      "逐像素处理",
+      "输出纯黑化结果"
+    ],
+    "usage": [
+      "python main.py"
+    ],
+    "params": [],
+    "notes": [
+      "依赖 Pillow",
+      "需修改代码中的输入输出路径"
+    ]
+  },
+  "files": [
+    {
+      "label": "main.py",
+      "path": "scripts/grayscale_edit/main.py",
+      "downloadName": "grayscale_edit.py"
+    }
+  ],
+  "updatedAt": "2026-05-11"
+}

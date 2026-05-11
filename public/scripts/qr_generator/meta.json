@@ -1,0 +1,43 @@
+{
+  "id": "qr_generator",
+  "name": "QR 码生成器",
+  "language": "python",
+  "tags": [
+    "QR码",
+    "生成器",
+    "剪贴板"
+  ],
+  "requires": [
+    "qrcode",
+    "pyperclip"
+  ],
+  "description": {
+    "summary": "从剪贴板或命令行生成 QR 码并保存为 PNG。",
+    "whatItDoes": [
+      "读取剪贴板或命令行参数",
+      "生成 QR 码图片",
+      "保存为 PNG 文件"
+    ],
+    "usage": [
+      "python main.py \"内容文本\""
+    ],
+    "params": [
+      {
+        "name": "text",
+        "required": false,
+        "desc": "要编码的文本（可选，默认读取剪贴板）"
+      }
+    ],
+    "notes": [
+      "依赖 qrcode、pyperclip"
+    ]
+  },
+  "files": [
+    {
+      "label": "main.py",
+      "path": "scripts/qr_generator/main.py",
+      "downloadName": "qr_generator.py"
+    }
+  ],
+  "updatedAt": "2026-05-11"
+}

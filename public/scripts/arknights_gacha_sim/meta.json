@@ -1,0 +1,37 @@
+{
+  "id": "arknights_gacha_sim",
+  "name": "明日方舟抽卡模拟",
+  "language": "python",
+  "tags": [
+    "模拟",
+    "游戏",
+    "概率"
+  ],
+  "requires": [
+    "tqdm"
+  ],
+  "description": {
+    "summary": "Monte Carlo 方法模拟明日方舟风格抽卡，输出结果到 CSV。",
+    "whatItDoes": [
+      "模拟抽卡概率分布",
+      "多次独立试验",
+      "输出统计结果到 CSV"
+    ],
+    "usage": [
+      "python main.py"
+    ],
+    "params": [],
+    "notes": [
+      "依赖 tqdm（进度条）",
+      "用于验证抽卡概率"
+    ]
+  },
+  "files": [
+    {
+      "label": "main.py",
+      "path": "scripts/arknights_gacha_sim/main.py",
+      "downloadName": "arknights_gacha_sim.py"
+    }
+  ],
+  "updatedAt": "2026-05-11"
+}

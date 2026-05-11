@@ -1,0 +1,36 @@
+{
+  "id": "crc32_clipboard",
+  "name": "CRC32 剪贴板",
+  "language": "python",
+  "tags": [
+    "哈希",
+    "剪贴板",
+    "工具"
+  ],
+  "requires": [
+    "pyperclip"
+  ],
+  "description": {
+    "summary": "计算剪贴板中文本的 CRC32 校验值，将十六进制结果复制回剪贴板。",
+    "whatItDoes": [
+      "读取剪贴板文本",
+      "计算 CRC32 校验值",
+      "将十六进制结果写回剪贴板"
+    ],
+    "usage": [
+      "python main.py"
+    ],
+    "params": [],
+    "notes": [
+      "依赖 pyperclip"
+    ]
+  },
+  "files": [
+    {
+      "label": "main.py",
+      "path": "scripts/crc32_clipboard/main.py",
+      "downloadName": "crc32_clipboard.py"
+    }
+  ],
+  "updatedAt": "2026-05-11"
+}

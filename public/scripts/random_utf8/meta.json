@@ -1,0 +1,34 @@
+{
+  "id": "random_utf8",
+  "name": "随机 UTF-8 字符串",
+  "language": "python",
+  "tags": [
+    "随机",
+    "Unicode",
+    "生成器"
+  ],
+  "requires": [],
+  "description": {
+    "summary": "从非 CJK、非 ASCII 的 Unicode 区块生成随机字符串。",
+    "whatItDoes": [
+      "随机选择 Unicode 区块",
+      "生成带十六进制码点的字符串"
+    ],
+    "usage": [
+      "python main.py"
+    ],
+    "params": [],
+    "notes": [
+      "纯标准库",
+      "生成含特殊字符的测试文本"
+    ]
+  },
+  "files": [
+    {
+      "label": "main.py",
+      "path": "scripts/random_utf8/main.py",
+      "downloadName": "random_utf8.py"
+    }
+  ],
+  "updatedAt": "2026-05-11"
+}

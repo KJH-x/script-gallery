@@ -1,0 +1,35 @@
+{
+  "id": "resolve_shortlink",
+  "name": "短链接解析",
+  "language": "python",
+  "tags": [
+    "网络",
+    "URL",
+    "解析"
+  ],
+  "requires": [
+    "requests"
+  ],
+  "description": {
+    "summary": "将短链接解析为规范视频 URL。",
+    "whatItDoes": [
+      "支持 B站 b23.tv",
+      "支持 YouTube youtu.be"
+    ],
+    "usage": [
+      "python main.py"
+    ],
+    "params": [],
+    "notes": [
+      "依赖 requests"
+    ]
+  },
+  "files": [
+    {
+      "label": "main.py",
+      "path": "scripts/resolve_shortlink/main.py",
+      "downloadName": "resolve_shortlink.py"
+    }
+  ],
+  "updatedAt": "2026-05-11"
+}

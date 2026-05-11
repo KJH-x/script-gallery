@@ -1,0 +1,35 @@
+{
+  "id": "csv_filter_by_tag",
+  "name": "CSV 按标签过滤",
+  "language": "python",
+  "tags": [
+    "CSV",
+    "解析",
+    "数据整理"
+  ],
+  "requires": [],
+  "description": {
+    "summary": "解析包含 key=value 标签行的 CSV 文件，规范化输出为标准宽表。",
+    "whatItDoes": [
+      "解析 key=value 格式标签行",
+      "自动发现所有列名",
+      "输出规范化宽表 CSV"
+    ],
+    "usage": [
+      "python main.py"
+    ],
+    "params": [],
+    "notes": [
+      "纯标准库",
+      "将非标准格式清洗为标准 CSV"
+    ]
+  },
+  "files": [
+    {
+      "label": "main.py",
+      "path": "scripts/csv_filter_by_tag/main.py",
+      "downloadName": "csv_filter_by_tag.py"
+    }
+  ],
+  "updatedAt": "2026-05-11"
+}
