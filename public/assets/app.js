@@ -4,6 +4,8 @@ const state = {
   selectedTags: new Set(),
   language: "all",
   dependency: "all",
+  favoritesOnly: false,
+  favorites: new Set(JSON.parse(localStorage.getItem("favorites") || "[]")),
   sort: "updated-desc",
   theme: localStorage.getItem("theme") || "system",
   codeCache: new Map(),
@@ -87,6 +89,10 @@ function getFilteredScripts() {
 
   if (state.dependency === "stdlib") {
     result = result.filter((script) => !script.requires || script.requires.length === 0);
+  }
+
+  if (state.favoritesOnly) {
+    result = result.filter((script) => state.favorites.has(script.id));
   }
 
   result.sort((a, b) => {
@@ -200,6 +206,26 @@ function renderScripts() {
   grid.appendChild(fragment);
 }
 
+function toggleFavorite(id) {
+  if (state.favorites.has(id)) {
+    state.favorites.delete(id);
+  } else {
+    state.favorites.add(id);
+  }
+  localStorage.setItem("favorites", JSON.stringify([...state.favorites]));
+  renderScripts();
+}
+
+function bindFavoritesControl() {
+  const btn = document.querySelector("#favoritesFilter");
+  btn.addEventListener("click", () => {
+    state.favoritesOnly = !state.favoritesOnly;
+    btn.setAttribute("aria-pressed", String(state.favoritesOnly));
+    btn.classList.toggle("is-active", state.favoritesOnly);
+    renderScripts();
+  });
+}
+
 function renderDepsBadge(script) {
   if (!script.requires || script.requires.length === 0) {
     return `<span class="dep-badge dep-badge--stdlib">标准库</span>`;
@@ -224,6 +250,9 @@ function createScriptCard(script) {
         <p class="script-card__summary">${escapeHtml(script.description?.summary || "")}</p>
       </div>
       <button class="icon-button js-toggle-card" type="button" aria-expanded="false">展开</button>
+      <button class="fav-button js-fav-toggle" type="button" aria-label="收藏脚本" data-id="${escapeHtml(script.id)}">
+        ${state.favorites.has(script.id) ? "★" : "☆"}
+      </button>
     </div>
 
     <div class="script-card__meta">
@@ -249,6 +278,11 @@ function createScriptCard(script) {
     body.hidden = !expanded;
     button.setAttribute("aria-expanded", String(expanded));
     button.textContent = expanded ? "收起" : "展开";
+  });
+
+  article.querySelector(".js-fav-toggle").addEventListener("click", (event) => {
+    event.stopPropagation();
+    toggleFavorite(script.id);
   });
 
   article.querySelectorAll("[data-tag]").forEach((button) => {
@@ -420,6 +454,7 @@ function createCodePanelHtml(filePath, code) {
 async function init() {
   bindThemeControls();
   bindToolbarControls();
+  bindFavoritesControl();
 
   try {
     await loadIndex();

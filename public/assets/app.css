@@ -290,6 +290,31 @@ html[data-theme="light"] .script-card:hover {
   background: var(--border);
 }
 
+.fav-button {
+  flex-shrink: 0;
+  font-size: 1.125rem;
+  line-height: 1;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--warning);
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.fav-button:hover {
+  background: var(--border);
+  transform: scale(1.15);
+}
+
+.favorites-toggle {
+  display: flex !important;
+  align-items: flex-end !important;
+  flex: 0 0 auto !important;
+  min-width: auto !important;
+}
+
 .script-card__meta {
   display: flex;
   align-items: center;
