@@ -1,0 +1,11 @@
+{
+  "name": "小脚本工具箱 / Script Gallery",
+  "short_name": "Script Gallery",
+  "description": "集中展示常用小脚本，支持搜索、标签筛选、复制代码和下载源码",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f8fb",
+  "theme_color": "#2563eb",
+  "lang": "zh-CN",
+  "orientation": "any"
+}

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="小脚本工具箱 - 集中展示常用小脚本，支持搜索、标签筛选、复制代码和下载源码" />
   <meta name="color-scheme" content="light dark" />
+  <link rel="manifest" href="/manifest.json" />
   <title>小脚本工具箱 / Script Gallery</title>
   <link rel="stylesheet" href="assets/app.css" />
 </head>
@@ -85,5 +86,10 @@
   </noscript>
 
   <script type="module" src="assets/app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    }
+  </script>
 </body>
 </html>
