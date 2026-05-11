@@ -1,0 +1,14 @@
+{
+  "name": "script-gallery",
+  "version": "1.0.0",
+  "description": "小脚本工具箱 - 集中展示常用小脚本，支持搜索、标签筛选、复制代码和下载源码",
+  "type": "module",
+  "scripts": {
+    "dev": "python3 -m http.server 8788 -d public",
+    "serve": "python3 -m http.server 8788 -d public",
+    "generate:index": "node tools/generate-index.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT"
+}
