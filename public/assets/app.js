@@ -293,6 +293,9 @@ function createScriptCard(script) {
   const article = document.createElement("article");
   article.className = "script-card";
   article.dataset.scriptId = script.id;
+  article.tabIndex = 0;
+  article.setAttribute("role", "region");
+  article.setAttribute("aria-label", script.name);
 
   const tagsHtml = (script.tags || [])
     .map((tag) => `<button class="tag" type="button" data-tag="${escapeHtml(tag)}">#${escapeHtml(tag)}</button>`)
@@ -507,10 +510,68 @@ function createCodePanelHtml(filePath, code) {
   `;
 }
 
+function bindKeyboardNav() {
+  const searchInput = document.querySelector("#searchInput");
+
+  document.addEventListener("keydown", (event) => {
+    if (event.target.closest("input, select, textarea")) return;
+
+    if (event.key === "/" || (event.key === "k" && (event.ctrlKey || event.metaKey))) {
+      event.preventDefault();
+      searchInput.focus();
+      searchInput.select();
+      return;
+    }
+
+    if (event.key === "Escape") {
+      searchInput.value = "";
+      state.query = "";
+      state.selectedTags.clear();
+      state.language = "all";
+      state.dependency = "all";
+      state.favoritesOnly = false;
+      document.querySelector("#languageFilter").value = "all";
+      document.querySelector("#dependencyFilter").value = "all";
+      const favBtn = document.querySelector("#favoritesFilter");
+      favBtn.classList.remove("is-active");
+      favBtn.setAttribute("aria-pressed", "false");
+      renderTagCloud();
+      refreshAndRender();
+      return;
+    }
+
+    const cards = [...document.querySelectorAll(".script-card")];
+    if (cards.length === 0) return;
+
+    const focusedIndex = cards.indexOf(document.activeElement);
+
+    if (event.key === "j" || event.key === "ArrowDown") {
+      event.preventDefault();
+      const next = focusedIndex < cards.length - 1 ? focusedIndex + 1 : 0;
+      cards[next].focus();
+      return;
+    }
+
+    if (event.key === "k" || event.key === "ArrowUp") {
+      event.preventDefault();
+      const prev = focusedIndex > 0 ? focusedIndex - 1 : cards.length - 1;
+      cards[prev].focus();
+      return;
+    }
+
+    if (event.key === "Enter" && focusedIndex >= 0) {
+      event.preventDefault();
+      cards[focusedIndex].querySelector(".js-toggle-card").click();
+      return;
+    }
+  });
+}
+
 async function init() {
   bindThemeControls();
   bindToolbarControls();
   bindFavoritesControl();
+  bindKeyboardNav();
 
   try {
     await loadIndex();
