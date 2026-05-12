@@ -562,6 +562,7 @@ table td code {
   top: 0.75rem;
   right: 0.75rem;
   display: flex;
+  align-items: center;
   gap: 0.5rem;
   opacity: 0;
   transform: translateY(-4px);
@@ -569,11 +570,47 @@ table td code {
   transition: opacity 0.16s ease, transform 0.16s ease;
 }
 
+.code-lang-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--code-text);
+  opacity: 0.5;
+  margin-right: 4px;
+}
+
 .code-panel:hover .code-actions,
 .code-actions:focus-within {
   opacity: 1;
   transform: translateY(0);
   pointer-events: auto;
+}
+
+.hl-keyword {
+  color: #c084fc;
+  font-weight: 600;
+}
+
+.hl-string {
+  color: #6ee7b7;
+}
+
+.hl-comment {
+  color: #6b7280;
+  font-style: italic;
+}
+
+.hl-number {
+  color: #fbbf24;
+}
+
+.hl-builtin {
+  color: #67e8f9;
+}
+
+.hl-decorator {
+  color: #f9a8d4;
 }
 
 .mini-button {

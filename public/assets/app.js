@@ -1,3 +1,5 @@
+import { escapeHtml, normalizeText, buildSearchText, getFilteredScripts, validateScriptEntry, highlightCode } from "./search.js";
+
 const state = {
   scripts: [],
   query: "",
@@ -14,14 +16,71 @@ const state = {
   pageSize: 12
 };
 
-function escapeHtml(value) {
-  return String(value ?? "")
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
+// ─── URL sync ─────────────────────────────────────────────────
+
+function readStateFromURL() {
+  const params = new URLSearchParams(location.search);
+  const q = params.get("q");
+  if (q !== null) state.query = q;
+
+  const tags = params.get("tags");
+  if (tags) tags.split(",").filter(Boolean).forEach((t) => state.selectedTags.add(t));
+
+  const lang = params.get("lang");
+  if (lang) state.language = lang;
+
+  const dep = params.get("dep");
+  if (dep === "stdlib") state.dependency = "stdlib";
+
+  const fav = params.get("fav");
+  if (fav === "1") state.favoritesOnly = true;
+
+  const sort = params.get("sort");
+  if (sort && ["updated-desc", "name-asc", "language-asc"].includes(sort)) state.sort = sort;
+
+  const page = params.get("page");
+  if (page && !isNaN(+page) && +page > 0) state.currentPage = +page;
 }
+
+function writeStateToURL(opts = {}) {
+  const params = new URLSearchParams();
+
+  if (state.query) params.set("q", state.query);
+  if (state.selectedTags.size > 0) params.set("tags", [...state.selectedTags].join(","));
+  if (state.language !== "all") params.set("lang", state.language);
+  if (state.dependency === "stdlib") params.set("dep", "stdlib");
+  if (state.favoritesOnly) params.set("fav", "1");
+  if (state.sort !== "updated-desc") params.set("sort", state.sort);
+  if (state.currentPage > 1) params.set("page", String(state.currentPage));
+
+  const qs = params.toString();
+  const url = qs ? `${location.pathname}?${qs}` : location.pathname;
+  if (opts.replace !== false) {
+    history.replaceState(null, "", url);
+  } else {
+    history.pushState(null, "", url);
+  }
+}
+
+function syncURLToDOM() {
+  const searchInput = document.querySelector("#searchInput");
+  if (searchInput.value !== state.query) searchInput.value = state.query;
+
+  const langSelect = document.querySelector("#languageFilter");
+  if (langSelect.value !== state.language) langSelect.value = state.language;
+
+  const sortSelect = document.querySelector("#sortSelect");
+  if (sortSelect.value !== state.sort) sortSelect.value = state.sort;
+
+  const depSelect = document.querySelector("#dependencyFilter");
+  if (depSelect.value !== state.dependency) depSelect.value = state.dependency;
+
+  const favBtn = document.querySelector("#favoritesFilter");
+  favBtn.classList.toggle("is-active", state.favoritesOnly);
+  favBtn.setAttribute("aria-pressed", String(state.favoritesOnly));
+}
+
+// ─── Theme ────────────────────────────────────────────────────
 
 function applyTheme(theme) {
   const safeTheme = ["system", "light", "dark"].includes(theme) ? theme : "system";
@@ -46,6 +105,8 @@ function bindThemeControls() {
   });
 }
 
+// ─── Data loading ─────────────────────────────────────────────
+
 async function loadIndex() {
   const response = await fetch("/scripts/index.json", { cache: "no-cache" });
   if (!response.ok) {
@@ -57,59 +118,30 @@ async function loadIndex() {
     throw new Error("index.json 格式错误：scripts 必须是数组");
   }
 
+  const errors = [];
+  data.scripts.forEach((script, i) => {
+    errors.push(...validateScriptEntry(script, i));
+  });
+
+  if (errors.length > 0) {
+    console.warn("index.json 数据校验发现问题:", errors);
+  }
+
   state.scripts = data.scripts;
 }
 
-function normalizeText(value) {
-  return String(value || "").trim().toLowerCase();
-}
+// ─── Filtering & rendering ────────────────────────────────────
 
-function buildSearchText(script) {
-  const parts = [
-    script.name,
-    script.language,
-    script.description?.summary,
-    ...(script.tags || []),
-    ...(script.description?.usage || []),
-    ...(script.description?.params || []).flatMap((p) => [p.name, p.desc])
-  ];
-
-  return normalizeText(parts.join(" "));
-}
-
-function getFilteredScripts() {
-  const query = normalizeText(state.query);
-
-  let result = state.scripts.filter((script) => {
-    const matchesQuery = !query || buildSearchText(script).includes(query);
-    const matchesLanguage = state.language === "all" || script.language === state.language;
-    const matchesTags =
-      state.selectedTags.size === 0 ||
-      [...state.selectedTags].every((tag) => (script.tags || []).includes(tag));
-
-    return matchesQuery && matchesLanguage && matchesTags;
-
-  if (state.dependency === "stdlib") {
-    result = result.filter((script) => !script.requires || script.requires.length === 0);
-  }
-
-  if (state.favoritesOnly) {
-    result = result.filter((script) => state.favorites.has(script.id));
-  }
-
-  result.sort((a, b) => {
-    if (state.sort === "name-asc") {
-      return a.name.localeCompare(b.name, "zh-Hans-CN");
-    }
-
-    if (state.sort === "language-asc") {
-      return String(a.language).localeCompare(String(b.language));
-    }
-
-    return new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0);
+function getFiltered() {
+  return getFilteredScripts(state.scripts, {
+    query: state.query,
+    selectedTags: state.selectedTags,
+    language: state.language,
+    dependency: state.dependency,
+    favoritesOnly: state.favoritesOnly,
+    favorites: state.favorites,
+    sort: state.sort,
   });
-
-  return result;
 }
 
 function renderTagCloud() {
@@ -143,6 +175,7 @@ function renderTagCloud() {
 
 function refreshAndRender() {
   state.currentPage = 1;
+  writeStateToURL();
   renderScripts();
 }
 
@@ -165,6 +198,7 @@ function bindToolbarControls() {
       state.query = searchInput.value;
       refreshAndRender();
     }, 300);
+    writeStateToURL();
   });
 
   document.querySelector("#languageFilter").addEventListener("change", (event) => {
@@ -200,7 +234,7 @@ function renderScripts() {
   const grid = document.querySelector("#scriptGrid");
   const empty = document.querySelector("#emptyState");
   const pagination = document.querySelector("#pagination");
-  const allScripts = getFilteredScripts();
+  const allScripts = getFiltered();
   const totalPages = Math.ceil(allScripts.length / state.pageSize) || 1;
 
   if (state.currentPage > totalPages) {
@@ -256,6 +290,7 @@ function renderPagination(totalPages, totalScripts) {
       } else {
         state.currentPage = parseInt(page, 10);
       }
+      writeStateToURL();
       renderScripts();
       document.querySelector("#scriptGrid").scrollIntoView({ behavior: "smooth", block: "start" });
     });
@@ -269,6 +304,7 @@ function toggleFavorite(id) {
     state.favorites.add(id);
   }
   localStorage.setItem("favorites", JSON.stringify([...state.favorites]));
+  writeStateToURL();
   renderScripts();
 }
 
@@ -346,8 +382,7 @@ function createScriptCard(script) {
 
   article.querySelectorAll("[data-tag]").forEach((button) => {
     button.addEventListener("click", (event) => {
-      const tag = event.currentTarget.dataset.tag;
-      toggleTag(tag);
+      toggleTag(event.currentTarget.dataset.tag);
     });
   });
 
@@ -355,7 +390,7 @@ function createScriptCard(script) {
     button.addEventListener("click", () => {
       const filePath = button.dataset.path;
       const targetId = button.dataset.target;
-      loadAndRenderCode(filePath, targetId, button);
+      loadAndRenderCode(filePath, targetId, button, script.language);
     });
   });
 
@@ -457,14 +492,14 @@ function renderFiles(script) {
     .join("");
 }
 
-async function loadAndRenderCode(filePath, targetId, button) {
+async function loadAndRenderCode(filePath, targetId, button, language) {
   const target = document.getElementById(targetId);
   target.hidden = false;
   target.innerHTML = `<p class="loading">正在加载代码...</p>`;
 
   try {
     const code = await fetchCode(filePath);
-    target.innerHTML = createCodePanelHtml(filePath, code);
+    target.innerHTML = createCodePanelHtml(filePath, code, language);
 
     const copyButton = target.querySelector(".js-copy-code");
     copyButton.addEventListener("click", async () => {
@@ -496,19 +531,24 @@ async function fetchCode(filePath) {
   return text;
 }
 
-function createCodePanelHtml(filePath, code) {
+function createCodePanelHtml(filePath, code, language) {
   const fileName = filePath.split("/").pop() || "script.txt";
+  const lang = language || "unknown";
+  const highlighted = highlightCode(code, lang);
 
   return `
     <div class="code-panel">
       <div class="code-actions">
+        <span class="code-lang-label">${escapeHtml(lang)}</span>
         <button class="mini-button js-copy-code" type="button" aria-label="复制代码">复制</button>
         <a class="mini-button" href="/${escapeHtml(filePath)}" download="${escapeHtml(filePath.split("/").pop())}" aria-label="下载源码">下载</a>
       </div>
-      <pre><code>${escapeHtml(code)}</code></pre>
+      <pre><code class="hl-${escapeHtml(lang)}">${highlighted}</code></pre>
     </div>
   `;
 }
+
+// ─── Keyboard navigation ──────────────────────────────────────
 
 function bindKeyboardNav() {
   const searchInput = document.querySelector("#searchInput");
@@ -567,7 +607,10 @@ function bindKeyboardNav() {
   });
 }
 
+// ─── Init ─────────────────────────────────────────────────────
+
 async function init() {
+  readStateFromURL();
   bindThemeControls();
   bindToolbarControls();
   bindFavoritesControl();
@@ -576,8 +619,10 @@ async function init() {
   try {
     await loadIndex();
     populateLanguageFilter();
+    syncURLToDOM();
     renderTagCloud();
-    refreshAndRender();
+    writeStateToURL();
+    renderScripts();
   } catch (error) {
     document.querySelector("#scriptGrid").innerHTML = `
       <article class="script-card script-card--error">
