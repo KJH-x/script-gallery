@@ -21,9 +21,25 @@
       "并行生成词云图"
     ],
     "usage": [
-      "python main.py"
+      "python main.py comments.csv --font SourceHanSansSC-Medium.otf"
     ],
-    "params": [],
+    "params": [
+      {
+        "name": "csv_file",
+        "required": true,
+        "desc": "输入 CSV 文件"
+      },
+      {
+        "name": "--font",
+        "required": true,
+        "desc": "支持中文的字体文件"
+      },
+      {
+        "name": "--text-column-index",
+        "required": false,
+        "desc": "文本列索引，默认 4"
+      }
+    ],
     "notes": [
       "依赖 jieba_next、wordcloud、requests"
     ]
@@ -35,5 +51,5 @@
       "downloadName": "word_freq_cloud.py"
     }
   ],
-  "updatedAt": "2026-05-11"
+  "updatedAt": "2026-08-04"
 }

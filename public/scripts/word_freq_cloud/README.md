@@ -5,8 +5,10 @@
 ## 运行
 
 ```bash
-python main.py
+python main.py comments.csv --font SourceHanSansSC-Medium.otf
 ```
+
+使用 `--text-column-index` 选择文本列，使用 `--output` 设置输出文件名前缀。
 
 ## 依赖
 

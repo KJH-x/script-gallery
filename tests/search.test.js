@@ -51,6 +51,7 @@ describe("normalizeText", () => {
 
 describe("buildSearchText", () => {
   const script = {
+    id: "watermark-tool",
     name: "水印工具",
     language: "python",
     tags: ["图片处理", "水印"],
@@ -59,6 +60,7 @@ describe("buildSearchText", () => {
       usage: ["python main.py input.png"],
       params: [{ name: "--text", desc: "水印文字" }],
     },
+    files: [{ label: "main.py", path: "scripts/watermark-tool/main.py", downloadName: "watermark.py" }],
   };
 
   it("includes name, language, summary, tags, usage, params", () => {
@@ -70,6 +72,9 @@ describe("buildSearchText", () => {
     expect(text).toContain("python main.py input.png");
     expect(text).toContain("--text");
     expect(text).toContain("水印文字");
+    expect(text).toContain("watermark-tool");
+    expect(text).toContain("main.py");
+    expect(text).toContain("watermark.py");
   });
 
   it("includes pinyin for Chinese characters", () => {
@@ -190,6 +195,16 @@ describe("validateScriptEntry", () => {
       files: [{ label: "main.py" }],
     });
     expect(errors.some((e) => e.includes("path"))).toBe(true);
+  });
+
+  it("reports malformed tag, file, and requirement elements without throwing", () => {
+    const errors = validateScriptEntry({
+      id: "x", name: "x", language: "py", tags: ["valid", null],
+      files: [null], requires: ["stdlib", {}],
+    });
+    expect(errors.some((e) => e.includes("tags"))).toBe(true);
+    expect(errors.some((e) => e.includes("files"))).toBe(true);
+    expect(errors.some((e) => e.includes("requires"))).toBe(true);
   });
 
   it("handles null input", () => {

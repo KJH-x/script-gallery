@@ -1,17 +1,16 @@
 # 灰度编辑（纯黑化）
 
-逐像素将图片转换为纯黑色（硬编码路径，实际效果为黑化滤镜）。
+逐像素将图片转换为纯黑色。
 
 ## 运行
 
 ```bash
-python main.py
+python main.py ./photos --output ./photos/modified
 ```
 
 ## 依赖
 
 - Pillow
 
-## 注意
-
-需要修改代码中的输入输出路径。
+未指定 `--output` 时，结果写入输入文件夹下的 `modified` 子目录。
+为避免覆盖源图片，输出文件夹不能与输入文件夹相同。

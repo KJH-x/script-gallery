@@ -1,4 +1,7 @@
 import { escapeHtml, normalizeText, buildSearchText, getFilteredScripts, validateScriptEntry, highlightCode } from "./search.js";
+import { readStoredString, readStoredStringSet, writeStoredJson, writeStoredString } from "./storage.js";
+
+const THEMES = ["system", "light", "dark"];
 
 const state = {
   scripts: [],
@@ -7,9 +10,9 @@ const state = {
   language: "all",
   dependency: "all",
   favoritesOnly: false,
-  favorites: new Set(JSON.parse(localStorage.getItem("favorites") || "[]")),
+  favorites: readStoredStringSet("favorites"),
   sort: "updated-desc",
-  theme: localStorage.getItem("theme") || "system",
+  theme: readStoredString("theme", "system", THEMES),
   codeCache: new Map(),
   debounceTimer: null,
   currentPage: 1,
@@ -83,9 +86,9 @@ function syncURLToDOM() {
 // ─── Theme ────────────────────────────────────────────────────
 
 function applyTheme(theme) {
-  const safeTheme = ["system", "light", "dark"].includes(theme) ? theme : "system";
+  const safeTheme = THEMES.includes(theme) ? theme : "system";
   document.documentElement.dataset.theme = safeTheme;
-  localStorage.setItem("theme", safeTheme);
+  writeStoredString("theme", safeTheme);
 }
 
 function bindThemeControls() {
@@ -119,15 +122,21 @@ async function loadIndex() {
   }
 
   const errors = [];
+  const validScripts = [];
   data.scripts.forEach((script, i) => {
-    errors.push(...validateScriptEntry(script, i));
+    const entryErrors = validateScriptEntry(script, i);
+    errors.push(...entryErrors);
+    if (entryErrors.length === 0) validScripts.push(script);
   });
 
   if (errors.length > 0) {
     console.warn("index.json 数据校验发现问题:", errors);
   }
 
-  state.scripts = data.scripts;
+  if (data.scripts.length > 0 && validScripts.length === 0) {
+    throw new Error("index.json 中没有有效的脚本条目");
+  }
+  state.scripts = validScripts;
 }
 
 // ─── Filtering & rendering ────────────────────────────────────
@@ -198,7 +207,6 @@ function bindToolbarControls() {
       state.query = searchInput.value;
       refreshAndRender();
     }, 300);
-    writeStateToURL();
   });
 
   document.querySelector("#languageFilter").addEventListener("change", (event) => {
@@ -303,7 +311,7 @@ function toggleFavorite(id) {
   } else {
     state.favorites.add(id);
   }
-  localStorage.setItem("favorites", JSON.stringify([...state.favorites]));
+  writeStoredJson("favorites", [...state.favorites]);
   writeStateToURL();
   renderScripts();
 }
@@ -390,7 +398,8 @@ function createScriptCard(script) {
     button.addEventListener("click", () => {
       const filePath = button.dataset.path;
       const targetId = button.dataset.target;
-      loadAndRenderCode(filePath, targetId, button, script.language);
+      const downloadName = button.dataset.downloadName;
+      loadAndRenderCode(filePath, targetId, button, script.language, downloadName);
     });
   });
 
@@ -480,6 +489,7 @@ function renderFiles(script) {
             type="button"
             data-path="${escapeHtml(file.path)}"
             data-target="${escapeHtml(targetId)}"
+            data-download-name="${escapeHtml(file.downloadName || file.path.split("/").pop())}"
           >
             查看代码
           </button>
@@ -492,14 +502,14 @@ function renderFiles(script) {
     .join("");
 }
 
-async function loadAndRenderCode(filePath, targetId, button, language) {
+async function loadAndRenderCode(filePath, targetId, button, language, downloadName) {
   const target = document.getElementById(targetId);
   target.hidden = false;
   target.innerHTML = `<p class="loading">正在加载代码...</p>`;
 
   try {
     const code = await fetchCode(filePath);
-    target.innerHTML = createCodePanelHtml(filePath, code, language);
+    target.innerHTML = createCodePanelHtml(filePath, code, language, downloadName);
 
     const copyButton = target.querySelector(".js-copy-code");
     copyButton.addEventListener("click", async () => {
@@ -531,7 +541,7 @@ async function fetchCode(filePath) {
   return text;
 }
 
-function createCodePanelHtml(filePath, code, language) {
+function createCodePanelHtml(filePath, code, language, downloadName) {
   const fileName = filePath.split("/").pop() || "script.txt";
   const lang = language || "unknown";
   const highlighted = highlightCode(code, lang);
@@ -541,7 +551,7 @@ function createCodePanelHtml(filePath, code, language) {
       <div class="code-actions">
         <span class="code-lang-label">${escapeHtml(lang)}</span>
         <button class="mini-button js-copy-code" type="button" aria-label="复制代码">复制</button>
-        <a class="mini-button" href="/${escapeHtml(filePath)}" download="${escapeHtml(filePath.split("/").pop())}" aria-label="下载源码">下载</a>
+        <a class="mini-button" href="/${escapeHtml(filePath)}" download="${escapeHtml(downloadName || fileName)}" aria-label="下载源码">下载</a>
       </div>
       <pre><code class="hl-${escapeHtml(lang)}">${highlighted}</code></pre>
     </div>
@@ -554,16 +564,10 @@ function bindKeyboardNav() {
   const searchInput = document.querySelector("#searchInput");
 
   document.addEventListener("keydown", (event) => {
-    if (event.target.closest("input, select, textarea")) return;
-
-    if (event.key === "/" || (event.key === "k" && (event.ctrlKey || event.metaKey))) {
-      event.preventDefault();
-      searchInput.focus();
-      searchInput.select();
-      return;
-    }
-
     if (event.key === "Escape") {
+      event.preventDefault();
+      clearTimeout(state.debounceTimer);
+      state.debounceTimer = null;
       searchInput.value = "";
       state.query = "";
       state.selectedTags.clear();
@@ -577,6 +581,15 @@ function bindKeyboardNav() {
       favBtn.setAttribute("aria-pressed", "false");
       renderTagCloud();
       refreshAndRender();
+      return;
+    }
+
+    if (event.target.closest("input, select, textarea")) return;
+
+    if (event.key === "/" || (event.key === "k" && (event.ctrlKey || event.metaKey))) {
+      event.preventDefault();
+      searchInput.focus();
+      searchInput.select();
       return;
     }
 
@@ -634,3 +647,7 @@ async function init() {
 }
 
 document.addEventListener("DOMContentLoaded", init);
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js").catch(() => {});
+}

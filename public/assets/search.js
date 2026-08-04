@@ -112,12 +112,14 @@ export function normalizeText(value) {
 
 export function buildSearchText(script) {
   const parts = [
+    script.id,
     script.name,
     script.language,
     script.description?.summary,
     ...(script.tags || []),
     ...(script.description?.usage || []),
-    ...(script.description?.params || []).flatMap((p) => [p.name, p.desc])
+    ...(script.description?.params || []).flatMap((p) => [p.name, p.desc]),
+    ...(script.files || []).flatMap((file) => [file.label, file.path, file.downloadName])
   ];
 
   const base = normalizeText(parts.join(" "));
@@ -178,19 +180,30 @@ export function validateScriptEntry(script, index) {
   if (!script.id || typeof script.id !== "string") errors.push(ERR("missing or invalid id"));
   if (!script.name || typeof script.name !== "string") errors.push(ERR("missing or invalid name"));
   if (!script.language || typeof script.language !== "string") errors.push(ERR("missing or invalid language"));
-  if (!Array.isArray(script.tags)) errors.push(ERR("tags must be an array"));
+  if (!Array.isArray(script.tags)) {
+    errors.push(ERR("tags must be an array"));
+  } else if (script.tags.some((tag) => typeof tag !== "string" || !tag.trim())) {
+    errors.push(ERR("tags must contain only non-empty strings"));
+  }
   if (!Array.isArray(script.files)) errors.push(ERR("files must be an array"));
   if (script.description !== undefined && script.description !== null && typeof script.description !== "object") {
     errors.push(ERR("description must be an object if present"));
   }
 
-  for (const file of (script.files || [])) {
+  for (const file of (Array.isArray(script.files) ? script.files : [])) {
+    if (!file || typeof file !== "object" || Array.isArray(file)) {
+      errors.push(ERR("files must contain only objects"));
+      continue;
+    }
     if (!file.path || typeof file.path !== "string") errors.push(ERR("file missing path"));
     if (!file.label || typeof file.label !== "string") errors.push(ERR("file missing label"));
   }
 
-  if (script.requires !== undefined && !Array.isArray(script.requires)) {
-    errors.push(ERR("requires must be an array"));
+  if (script.requires !== undefined && (
+    !Array.isArray(script.requires) ||
+    script.requires.some((item) => typeof item !== "string" || !item.trim())
+  )) {
+    errors.push(ERR("requires must contain only non-empty strings"));
   }
 
   return errors;

@@ -1,3 +1,4 @@
+import argparse
 import csv
 import os
 from collections import Counter
@@ -181,12 +182,22 @@ def generate_chinese_wordclouds_from_csv(
 
 
 if __name__ == "__main__":
-    CSV_FILE_PATH = r"已完成\data\总评论.csv"
-    FONT_PATH = r"C:\_Workspx\Python\Git\scans_creator\fonts\SourceHanSansSC-Medium.otf"
+    parser = argparse.ArgumentParser(description="从 CSV 文本列生成中文词云图片")
+    parser.add_argument("csv_file", help="输入 CSV 文件")
+    parser.add_argument("--font", required=True, help="支持中文的字体文件")
+    parser.add_argument("--text-column-index", type=int, default=4, help="文本列索引，默认 4")
+    parser.add_argument("--top-n", type=int, default=1000, help="参与统计的高频词数量")
+    parser.add_argument("--output", default="chinese_wordcloud_4k.png", help="输出文件名前缀")
+    parser.add_argument("--stopwords", default="chinese_stopwords.txt", help="停用词缓存文件")
+    parser.add_argument("--max-workers", type=int, default=16, help="并行进程数")
+    args = parser.parse_args()
 
     generate_chinese_wordclouds_from_csv(
-        CSV_FILE_PATH,
-        font_path=FONT_PATH,
-        top_n_words=1000,
-        output_filename="chinese_wordcloud_4k.png",
+        args.csv_file,
+        text_column_index=args.text_column_index,
+        font_path=args.font,
+        top_n_words=args.top_n,
+        output_filename=args.output,
+        stopwords_file_path=args.stopwords,
+        max_workers=args.max_workers,
     )

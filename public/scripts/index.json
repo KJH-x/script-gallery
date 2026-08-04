@@ -1,7 +1,7 @@
 {
   "version": 1,
   "title": "小脚本工具箱",
-  "updatedAt": "2026-05-11",
+  "updatedAt": "2026-08-04",
   "scripts": [
     {
       "id": "arknights_gacha_sim",
@@ -405,12 +405,23 @@
           "输出纯黑化结果"
         ],
         "usage": [
-          "python main.py"
+          "python main.py ./photos --output ./photos/modified"
         ],
-        "params": [],
+        "params": [
+          {
+            "name": "input_folder",
+            "required": true,
+            "desc": "输入图片文件夹"
+          },
+          {
+            "name": "--output",
+            "required": false,
+            "desc": "输出文件夹，默认 input_folder/modified"
+          }
+        ],
         "notes": [
           "依赖 Pillow",
-          "需修改代码中的输入输出路径"
+          "输出文件夹不能与输入文件夹相同，以免覆盖源图片"
         ]
       },
       "files": [
@@ -420,7 +431,7 @@
           "downloadName": "grayscale_edit.py"
         }
       ],
-      "updatedAt": "2026-05-11"
+      "updatedAt": "2026-08-04"
     },
     {
       "id": "half_resolution_image",
@@ -1269,9 +1280,25 @@
           "并行生成词云图"
         ],
         "usage": [
-          "python main.py"
+          "python main.py comments.csv --font SourceHanSansSC-Medium.otf"
         ],
-        "params": [],
+        "params": [
+          {
+            "name": "csv_file",
+            "required": true,
+            "desc": "输入 CSV 文件"
+          },
+          {
+            "name": "--font",
+            "required": true,
+            "desc": "支持中文的字体文件"
+          },
+          {
+            "name": "--text-column-index",
+            "required": false,
+            "desc": "文本列索引，默认 4"
+          }
+        ],
         "notes": [
           "依赖 jieba_next、wordcloud、requests"
         ]
@@ -1283,7 +1310,7 @@
           "downloadName": "word_freq_cloud.py"
         }
       ],
-      "updatedAt": "2026-05-11"
+      "updatedAt": "2026-08-04"
     }
   ]
 }

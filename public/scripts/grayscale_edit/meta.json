@@ -16,12 +16,23 @@
       "输出纯黑化结果"
     ],
     "usage": [
-      "python main.py"
+      "python main.py ./photos --output ./photos/modified"
     ],
-    "params": [],
+    "params": [
+      {
+        "name": "input_folder",
+        "required": true,
+        "desc": "输入图片文件夹"
+      },
+      {
+        "name": "--output",
+        "required": false,
+        "desc": "输出文件夹，默认 input_folder/modified"
+      }
+    ],
     "notes": [
       "依赖 Pillow",
-      "需修改代码中的输入输出路径"
+      "输出文件夹不能与输入文件夹相同，以免覆盖源图片"
     ]
   },
   "files": [
@@ -31,5 +42,5 @@
       "downloadName": "grayscale_edit.py"
     }
   ],
-  "updatedAt": "2026-05-11"
+  "updatedAt": "2026-08-04"
 }
